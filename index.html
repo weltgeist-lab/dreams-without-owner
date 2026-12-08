@@ -7,7 +7,7 @@
 <meta name="description" content="集合夢生成装置《Dreams Without Owner》">
 <meta property="og:title" content="Dreams Without Owner">
 <meta property="og:description" content="集合夢生成装置">
-<meta property="og:image" content="thumb.jpg">
+<meta property="og:image" content="https://weltgeist-lab.github.io/dreams-without-owner/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&display=swap" rel="stylesheet">
@@ -53,20 +53,30 @@ body.dreaming .osd{opacity:1}
 .mright{margin-left:auto;display:flex;align-items:stretch}
 .dots{display:flex;gap:4px;align-items:center;padding:0 8px}.dots i{width:9px;height:9px;border:1px solid #333;border-radius:50%;background:#fff}.dots i.on{background:var(--bd);box-shadow:0 0 6px var(--bd2)}
 #bWake{display:none!important}body.dreaming #bWake{display:flex!important}
-@media(max-width:600px){#menubar .mi.opt{display:none}}
+@media(max-width:600px){#menubar .mi.mm{padding:0 6px;font-size:13px}#menubar #task,#clock{display:none}#menuPop{min-width:200px}}
 #startMenu{position:fixed;left:0;top:calc(var(--mb) + env(safe-area-inset-top));background:#f2f2f2;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;z-index:30;min-width:220px;padding:3px 0}
 #startMenu[hidden]{display:none}
 #startMenu button{border:0;border-radius:0;box-shadow:none;background:none;text-align:left;min-height:40px;padding:6px 18px}
 #startMenu button:hover,#startMenu button:focus-visible{background:var(--bd);color:#fff;outline:none}
 #startMenu hr{border:0;border-top:1px solid #aaa;margin:3px 0}
+.mm{border:0;border-radius:0;box-shadow:none;background:none;min-height:0;height:100%;padding:0 9px;font:inherit;color:inherit;cursor:default}
+.mm:hover,.mm[aria-expanded=true]{background:var(--bd);color:#fff}
+#menuPop{position:fixed;top:calc(var(--mb) + env(safe-area-inset-top));background:#f2f2f2;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;z-index:30;min-width:230px;padding:3px 0}
+#menuPop[hidden]{display:none}
+#menuPop button{border:0;border-radius:0;box-shadow:none;background:none;text-align:left;min-height:36px;padding:5px 18px;display:flex;justify-content:space-between;gap:20px}
+#menuPop button:hover:not(:disabled),#menuPop button:focus-visible{background:var(--bd);color:#fff;outline:none}
+#menuPop button:disabled{color:#9a9a9a}
+#menuPop kbd{font:inherit;opacity:.6}
+#menuPop hr{border:0;border-top:1px solid #aaa;margin:3px 0}
 </style>
 <div id="menubar">
   <button id="bStartMenu" aria-label="メニュー" aria-expanded="false"><svg width="20" height="14" viewBox="0 0 10 7" shape-rendering="crispEdges"><path fill="#101018" d="M3 0h4v1H3zM1 1h2v1H1zM7 1h2v1H7zM0 2h1v3H0zM9 2h1v3H9zM1 5h2v1H1zM7 5h2v1H7zM3 6h4v1H3z"/><path fill="#1a9bc7" d="M3 2h4v3H3z"/><path fill="#000" d="M4 3h2v1H4z"/></svg></button>
-  <span class="mi" id="task">Dreams</span><span class="mi opt">ファイル</span><span class="mi opt">編集</span><span class="mi opt">夢</span><span class="mi opt">ヘルプ</span>
+  <span class="mi" id="task">Dreams</span><button class="mi opt mm" data-m="file" aria-haspopup="true">ファイル</button><button class="mi opt mm" data-m="edit" aria-haspopup="true">編集</button><button class="mi opt mm" data-m="dream" aria-haspopup="true">夢</button><button class="mi opt mm" data-m="help" aria-haspopup="true">ヘルプ</button>
   <span class="mright"><button id="bWake">目覚める</button><span class="dots" id="dots"></span><button id="bSnd" aria-label="音の切り替え"></button><span class="mi" id="clock"></span></span>
 </div>
+<div id="menuPop" class="pop" hidden></div>
 <div id="startMenu" hidden>
-  <button data-act="sleep">眠りにつく</button><button data-act="wake">目覚める</button><hr><button data-act="readme">README</button><button data-act="layer">夢の層について</button><hr><button data-act="sound">音のオン／オフ</button><button data-act="full">全画面表示</button></div>
+  <button data-act="sleep">眠りにつく</button><button data-act="wake">目覚める</button><hr><button data-act="readme">README</button><button data-act="layer">夢の層について</button><button data-act="diary">夢日記をひらく</button><hr><button data-act="sound">音のオン／オフ</button><button data-act="full">全画面表示</button></div>
 
 <style>
 .scr{position:fixed;inset:calc(var(--mb) + env(safe-area-inset-top)) 0 0 0;display:flex;align-items:center;justify-content:center;padding:14px 10px max(14px,env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity .9s;z-index:10}
@@ -110,7 +120,7 @@ body.dreaming .icons,body.asleep .icons{opacity:0;pointer-events:none}
     <div class="wb">
       <div class="hero">
         <svg class="eye" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M2 8l3-3h6l3 3-3 3H5z"/><path fill="#000" d="M5 4h6v1H5zM5 11h6v1H5zM2 7h1v2H2zM13 7h1v2h-1zM3 6h2v1H3zM3 9h2v1H3zM11 6h2v1h-2zM11 9h2v1h-2z"/><path fill="#1a9bc7" d="M6 6h4v4H6z"/><path fill="#000" d="M7 7h2v2H7z"/><path fill="#fff" d="M7 7h1v1H7z"/></svg>
-        <div><div class="k">集合夢生成装置 ver.0.98</div><h1>Dreams Without Owner</h1><p>あなたの言葉は意味を失い、誰かの夢の風景になる。背景に流れているのも、誰かが沈めた言葉の夢です。</p></div>
+        <div><div class="k">集合夢生成装置 ver.1.0</div><h1>Dreams Without Owner</h1><p>あなたの言葉は意味を失い、誰かの夢の風景になる。背景に流れているのも、誰かが沈めた言葉の夢です。</p></div>
       </div>
       <div class="row"><button id="bReadme2">README</button><button id="bStart" class="def">眠りにつく</button></div>
     </div>
@@ -124,6 +134,9 @@ textarea:focus{outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:32px;padding:3px 12px;font-size:13px;border-radius:12px}
 .chips button[aria-pressed=true]{background:linear-gradient(#3fb4dc,var(--bd));color:#fff;border-color:#0d5f7c}
 .note{font-size:13px;color:#4f5862;margin:0}
+.keep{display:flex;gap:9px;align-items:flex-start;font-size:14px;cursor:pointer;padding:6px 8px;border:1px dashed #9aa;background:rgba(255,255,255,.45)}
+.keep input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--bd)}
+.keep small{display:block;font-size:12px;color:#5a6470;margin-top:2px}
 </style>
 <section id="input" class="scr">
   <div class="win">
@@ -131,7 +144,8 @@ textarea:focus{outline:none}
     <div class="wb">
       <div class="in"><textarea id="ta" maxlength="400" placeholder="昨夜の夢、誰かの話、好きな言葉、言えなかった不安……"></textarea></div>
       <div class="chips" id="chips"></div>
-      <p class="note">AIが文章を読み、場所・物・天気・色といった夢の素材だけを取り出します。文章そのものはどこにも保存されません。素材は、いつか誰かの夢に混ざります。</p>
+      <label class="keep"><input type="checkbox" id="keep"><span>この文章を「夢日記」に残す<small>名前なしで、ほかの人も読める一覧に載ります。あとから自分で消せます。</small></span></label>
+      <p class="note" id="inNote">AIが文章を読み、場所・物・天気・色といった夢の素材だけを取り出します。チェックを入れない限り、文章そのものはどこにも保存されません。</p>
       <div class="row"><button id="bSilent">沈黙のまま眠る</button><button id="bSink" class="def">沈める</button></div>
     </div>
     <div class="sbar"><span id="status">夢の層を探しています…</span><span id="aiStat">AI: 確認中</span></div>
@@ -184,7 +198,7 @@ textarea:focus{outline:none}
 .tools{display:flex;gap:10px;flex-wrap:wrap;flex:none;padding:8px 10px}.tools button{min-height:32px;padding:3px 14px;font-size:13px}
 .pane{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:16px;min-height:0;margin:0 8px 8px}
 #album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,40vw),1fr));gap:16px 14px}
-#album figure{margin:0;text-align:center;font-size:12px}
+#album figure{margin:0;text-align:center;font-size:12px;cursor:pointer}#album figure:hover img{outline:2px solid var(--bd)}
 #album img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #999;background:#ddd}
 #album figcaption{display:inline-block;margin-top:4px;padding:0 4px}
 .empty{color:#555;grid-column:1/-1}
@@ -198,9 +212,10 @@ textarea:focus{outline:none}
   <div class="win">
     <div class="tb"><button class="box" id="bWClose" aria-label="閉じる"></button><span class="t">持ち帰ったもの</span><button class="box z" data-zoom aria-label="全画面表示"></button><button class="box c" tabindex="-1" aria-hidden="true"></button></div>
     <div class="finfo"><span id="wCount">0 項目</span><span id="wFree"></span></div>
-    <div class="tools"><button id="bAgain" class="def">もう一度眠る</button><button id="bReadme3">README</button></div>
+    <div class="tools"><button id="bAgain" class="def">もう一度眠る</button><button id="bDiary2">夢日記</button><button id="bReadme3">README</button></div>
     <div class="pane in">
       <div class="small" id="wMeta"></div>
+      <div class="small" id="shareHint" hidden>画像をタップすると、保存・SNSでシェアできます。</div>
       <div id="album"></div>
       <div class="mixed" id="mixed"></div>
       <div class="msg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff" d="M4 2h8v1h1v1h1v8h-1v1h-1v1H4v-1H3v-1H2V4h1V3h1z"/><path fill="#000" d="M4 1h8v1H4zM4 14h8v1H4zM1 4h1v8H1zM14 4h1v8h-1zM2 3h1v1H2zM13 3h1v1h-1zM2 12h1v1H2zM13 12h1v1h-1zM3 2h1v1H3zM12 2h1v1h-1zM3 13h1v1H3zM12 13h1v1h-1z"/><path fill="#1a9bc7" d="M6 4h4v1H6zM10 5h1v2h-1zM8 7h2v1H8zM7 8h1v2H7zM7 11h1v1H7z"/></svg>
@@ -216,6 +231,18 @@ textarea:focus{outline:none}
 .dlg .pane{font-size:15px;line-height:1.8}
 .dlg .pane h3{font-weight:400;font-size:16px;margin:4px 0 0;color:#2b6f8c}
 .dlg .pane p{margin:0}
+.shr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.shr a,.shr button{white-space:nowrap;padding:0 8px;display:flex;align-items:center;justify-content:center;min-height:38px;font-size:14px;text-decoration:none;color:inherit}
+.shr a{border:1px solid #333;background:linear-gradient(#fff,#dcdcdc);box-shadow:inset 1px 1px #fff}
+.shr a:active{background:#bbb}
+.shr .def{grid-column:1/-1}
+#dDiary .tools button[aria-pressed=true]{background:linear-gradient(#3fb4dc,var(--bd));color:#fff}
+.dy{border-bottom:1px dotted #9aa;padding:10px 2px;display:flex;flex-direction:column;gap:4px}
+.dy .h{display:flex;gap:10px;font-size:12px;color:#5a6470;align-items:center}
+.dy .h .c{border:1px solid #9ab;padding:0 6px;border-radius:9px;background:#fff}
+.dy .h button{margin-left:auto;min-height:26px;font-size:12px;padding:0 10px}
+.dy p{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.8}
+.dy .m{font-size:12px;color:#2b6f8c}
 </style>
 <div class="dlg" id="dReadme" hidden>
   <div class="win">
@@ -226,10 +253,28 @@ textarea:focus{outline:none}
       <h3>思考実験の仮定</h3>
       <p>仮に、夢が個人の記憶や経験の内部だけで完結する現象ではなく、個人を超えた層に由来するイメージが、一時的に個人の意識に現れる出来事だとしたら、夢はどのように見えるだろうか。</p>
       <h3>遊び方</h3>
-      <p>1. 夢、記憶、聞いた話、好きな言葉、不安など、何でも入力して「沈める」。<br>2. 文章は意味を失い、場所・物・天気・色といった素材だけが夢の層に沈む。<br>3. 夢の中では、さまざまな人の素材が混ざった映像が流れる。光る気配に触れると、その瞬間が一枚残る。<br>4. 5枚集めるか「目覚める」を押すと目が覚める。</p>
+      <p>1. 夢、記憶、聞いた話、好きな言葉、不安など、何でも入力して「沈める」。<br>2. 文章は意味を失い、場所・物・天気・色といった素材だけが夢の層に沈む。<br>3. 夢の中では、さまざまな人の素材が混ざった映像が流れる。光る気配に触れると、その瞬間が一枚残る。<br>4. 5枚集めるか「目覚める」を押すと目が覚める。持ち帰った画像はタップすると保存・SNSでシェアできる。<br>5. 「夢日記に残す」にチェックを入れた文章だけが、名前なしで夢日記の一覧に載る。上のメニュー「ファイル」から読める。</p>
       <h3>暫定的結語</h3>
       <p>本作が生成し続けるのは、誰のものでもない、意味はわからない、しかし懐かしい、そんな所有者を失った夢である。</p>
     </div>
+  </div>
+</div>
+<div class="dlg" id="dShare" hidden>
+  <div class="win" style="height:auto">
+    <div class="tb"><button class="box" data-close aria-label="閉じる"></button><span class="t" id="shName">共有</span></div>
+    <div class="wb">
+      <img id="shImg" alt="持ち帰った夢の一場面" style="width:100%;max-height:46vh;object-fit:contain;background:#ddd;border:1px solid #999">
+      <div class="shr" id="shBtns"></div>
+      <p class="note" id="shNote"></p>
+    </div>
+  </div>
+</div>
+<div class="dlg" id="dDiary" hidden>
+  <div class="win">
+    <div class="tb"><button class="box" data-close aria-label="閉じる"></button><span class="t">夢日記</span></div>
+    <div class="finfo"><span id="dyCount"></span><span id="dySrc"></span></div>
+    <div class="tools"><button id="dyAll" class="def" aria-pressed="true">みんなの夢日記</button><button id="dyMine" aria-pressed="false">自分の記録</button></div>
+    <div class="pane in" id="dyList"></div>
   </div>
 </div>
 <div class="dlg" id="dLayer" hidden>
@@ -244,16 +289,23 @@ textarea:focus{outline:none}
 {
 const $=id=>document.getElementById(id);
 /* ───────── 言葉 → 夢の素材 ───────── */
-const SCN=["黄色い部屋の連なり","屋内プール","終わりのない階段","光の差す部屋","草原","夜の海"];
-const OBN=["","人影","犬","猫","傘","椅子","木","扉","時計","風船","魚","テレビ","ベッド","花","街灯","輪","自販機","ぬいぐるみ"];
+const SCN=["黄色い部屋の連なり","屋内プール","終わりのない階段","光の差す部屋","草原","夜の海","夕方の教室","夜の駅のホーム","吹き抜けのショッピングモール","雲の上","落ちていく吹き抜け","扉の続く廊下"];
+const OBN=["","人影","犬","猫","傘","椅子","木","扉","時計","風船","魚","テレビ","ベッド","花","街灯","輪","自販機","ぬいぐるみ","机","公衆電話","ブランコ","観覧車","目","羽","シャボン玉","電車","ピアノ","もう一人の自分","大きな月","クラゲ"];
 const WN=["","雨","雪","霧"];
-const KS=[["廊下","迷路","オフィス","学校","病院","ホテル","地下","蛍光灯","バックルーム","建物","会社","モール","ショッピング","施設","迷"],
-  ["プール","水泳","泳","浴場","風呂","タイル","水の中","水中"],
-  ["階段","のぼ","登","上へ","上る","降り","エスカレーター","エレベーター","塔","落ち","坂"],
-  ["部屋","窓","家","台所","リビング","寝室","教室","実家","祖母","おばあ","午後","日差し","畳"],
-  ["草原","空","山","公園","外","夏","野原","丘","田舎","畑","風","雲","道"],
-  ["海","夜","月","星","波","浜","湖","川","水平線","宇宙","暗"]];
-const KO=[null,["人","誰か","男","女","友達","母","父","先生","影","自分","祖母","おばあ","祖父","子ども","子供","彼","彼女","家族"],["犬","いぬ","イヌ"],["猫","ねこ","ネコ"],["傘","かさ","雨"],["椅子","いす","座"],["木","森","林","桜","葉"],["扉","ドア","戸","出口","入口","玄関"],["時計","時間","遅刻"],["風船","誕生日","祭","パーティ","遊園地"],["魚","さかな","金魚","水族館","くじら","クジラ"],["テレビ","画面","映像","ゲーム","ビデオ","番組"],["ベッド","布団","眠","寝"],["花","はな","向日葵","ひまわり","桜"],["街灯","電灯","帰り道","夜道","電柱","灯"],["輪","円","指輪","環","丸"],["自販機","自動販売機","ジュース","駅","コンビニ"],["ぬいぐるみ","くま","クマ","熊","おもちゃ"]];
+const KS=[["廊下","迷路","オフィス","病院","地下","蛍光灯","バックルーム","建物","会社","施設","迷"],
+  ["プール","水泳","泳","浴場","風呂","タイル","水の中","水中","溺"],
+  ["階段","のぼ","登","上へ","上る","降り","塔","坂","エレベーター"],
+  ["部屋","窓","家","台所","リビング","寝室","実家","祖母","おばあ","午後","日差し","畳"],
+  ["草原","山","公園","外","夏","野原","丘","田舎","畑","風","道"],
+  ["海","夜","月","星","波","浜","湖","川","水平線","宇宙","暗"],
+  ["学校","教室","授業","テスト","試験","先生","黒板","宿題","遅刻","放課後","部活","同級生","卒業"],
+  ["駅","電車","ホーム","線路","終電","乗り遅れ","新幹線","地下鉄","切符","改札"],
+  ["モール","ショッピング","デパート","エスカレーター","噴水","お店","買い物","ゲームセンター","スーパー"],
+  ["飛ぶ","飛んで","飛べ","空を","雲の上","飛行","浮かぶ","浮い","空中","雲"],
+  ["落ちる","落下","転落","落ち","崖","高い所","屋上","ビル","吹き抜け"],
+  ["ホテル","扉","ドア","知らない部屋","部屋が増え","マンション","アパート","団地","追いかけ","逃げ","迷子"]];
+const KO=[null,["人","誰か","男","女","友達","母","父","先生","影","祖母","おばあ","祖父","子ども","子供","彼","彼女","家族","追いかけ","亡くな"],["犬","いぬ","イヌ"],["猫","ねこ","ネコ"],["傘","かさ","雨"],["椅子","いす","座"],["木","森","林","桜","葉"],["扉","ドア","戸","出口","入口","玄関"],["時計","時間","遅刻"],["風船","誕生日","祭","パーティ"],["魚","さかな","金魚","くじら","クジラ"],["テレビ","画面","映像","ゲーム","ビデオ","番組","映画"],["ベッド","布団","眠","寝"],["花","はな","向日葵","ひまわり","桜"],["街灯","電灯","帰り道","夜道","電柱","灯"],["輪","円","指輪","環","丸"],["自販機","自動販売機","ジュース","コンビニ"],["ぬいぐるみ","くま","クマ","熊","おもちゃ"],
+  ["机","テスト","試験","勉強","宿題"],["電話","公衆電話","スマホ","携帯","連絡"],["ブランコ","遊具","すべり台"],["観覧車","遊園地","ジェットコースター"],["目","視線","見られ","見つめ","覗"],["羽","翼","天使","飛ぶ","飛んで","鳥"],["シャボン玉","泡","バブル"],["電車","列車","新幹線","地下鉄","終電"],["ピアノ","音楽","楽器","歌"],["自分","鏡","もう一人","分身","ドッペル"],["月","満月","月光"],["クラゲ","くらげ","海月","水族館"]];
 const KC=[[0,["赤","紅"]],[.08,["橙","オレンジ","夕焼け"]],[.15,["黄"]],[.33,["緑"]],[.6,["青","水色"]],[.75,["紫"]],[.9,["ピンク","桃"]]];
 const has=(t,ws)=>ws.reduce((n,w)=>n+(t.includes(w)?1:0),0);
 /* 素材は8つの数： [場面, 天気, 時刻, 色相, 水没, 物1, 物2, 物3]（-1 は「指定なし」） */
@@ -266,19 +318,19 @@ function keywords(t){const f=[-1,0,-9,-1,0,0,0,0];if(!t)return f;
   const os=[];KO.forEach((ws,i)=>{if(ws&&has(t,ws)&&os.length<3)os.push(i)});os.forEach((o,i)=>f[5+i]=o);return f}
 function cleanF(a){if(!Array.isArray(a)||a.length!==8||!a.every(n=>typeof n==="number"&&isFinite(n)))return null;
   const i=(x,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(x)));
-  return[i(a[0],-1,5),i(a[1],0,3),a[2]<-1.5?-9:Math.max(-1,Math.min(1,a[2])),a[3]<0?-1:Math.min(1,a[3]),a[4]?1:0,i(a[5],0,17),i(a[6],0,17),i(a[7],0,17)]}
+  return[i(a[0],-1,11),i(a[1],0,3),a[2]<-1.5?-9:Math.max(-1,Math.min(1,a[2])),a[3]<0?-1:Math.min(1,a[3]),a[4]?1:0,i(a[5],0,29),i(a[6],0,29),i(a[7],0,29)]}
 /* AIによる読み取り（意味は保存せず、素材だけを取り出す） */
 let SAMPLE=null;
 async function aiRead(t){if(!SAMPLE||!t)return null;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
   const prompt=`あなたは夢の映像装置の一部です。次の文章の意味や物語は保存しません。文章から「夢の映像の素材」だけを選び、JSONだけを返してください。
 形式: {"scene":整数,"objects":[整数を最大3個],"weather":整数,"time":数,"hue":数,"flood":真偽}
-scene: 0=黄色い壁の部屋が続く建物（学校・病院・オフィス・廊下）, 1=屋内プール, 2=終わりのない階段, 3=窓のある部屋・家, 4=草原と空・屋外, 5=夜の海と月
-objects: 1=人影 2=犬 3=猫 4=傘 5=椅子 6=木 7=扉 8=時計 9=風船 10=魚 11=テレビ 12=ベッド 13=花 14=街灯 15=輪 16=自販機 17=ぬいぐるみ
+scene: 0=黄色い壁の部屋が続く建物（病院・オフィス・地下）, 1=屋内プール, 2=終わりのない階段, 3=窓のある部屋・家, 4=草原と空・屋外, 5=夜の海と月, 6=夕方の教室・学校・試験, 7=夜の駅のホーム・電車, 8=吹き抜けのショッピングモール・デパート, 9=雲の上を飛ぶ, 10=落ちていく・高い所, 11=扉の続くホテルの廊下・知らない部屋・追いかけられる
+objects: 1=人影 2=犬 3=猫 4=傘 5=椅子 6=木 7=扉 8=時計 9=風船 10=魚 11=テレビ 12=ベッド 13=花 14=街灯 15=輪 16=自販機 17=ぬいぐるみ 18=机 19=公衆電話 20=ブランコ 21=観覧車 22=大きな目 23=羽 24=シャボン玉 25=電車 26=ピアノ 27=もう一人の自分 28=大きな月 29=クラゲ
 weather: 0=なし 1=雨 2=雪 3=霧。 time: -1=深夜 〜 0=夕方 〜 1=真昼。 hue: 文章に強い色があれば色相（0=赤, .15=黄, .33=緑, .6=青, .75=紫, .9=ピンク）、なければ -1。 flood: 水や沈む感じがあれば true。
 文章に直接出てこなくても、雰囲気や感情から連想して選んでください。不安や嫌な記憶なら暗く、懐かしい記憶なら夕方や昼に。
 文章: """${t.slice(0,400)}"""`;
   try{const v=await SAMPLE.json(prompt,{modelTier:"quick",signal:ac.signal});clearTimeout(to);if(!v||typeof v!=="object")return null;
-    const os=(Array.isArray(v.objects)?v.objects:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=17).slice(0,3);
+    const os=(Array.isArray(v.objects)?v.objects:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=29).slice(0,3);
     return cleanF([Number.isInteger(v.scene)?v.scene:-1,Number.isInteger(v.weather)?v.weather:0,typeof v.time==="number"?v.time:-9,typeof v.hue==="number"?v.hue:-1,v.flood?1:0,os[0]||0,os[1]||0,os[2]||0])}
   catch(e){clearTimeout(to);if(e&&e.code==="not_granted"){SAMPLE=null;aiStat("AI: 使えません（キーワードで読み取ります）")}return null}}
 function merge(k,a){if(!a)return k;const f=a.slice();const os=[...new Set([k[5],k[6],k[7],a[5],a[6],a[7]].filter(Boolean))].slice(0,3);
@@ -290,7 +342,7 @@ function vec(s){const v=new Float32Array(8);if(!s){for(let i=0;i<8;i++)v[i]=Math
   for(let i=0;i<t.length;i++)for(let k=1;k<=3&&i+k<=t.length;k++){let h=2166136261;for(const c of t.slice(i,i+k).join(""))h=Math.imul(h^c.codePointAt(0),16777619)>>>0;v[h%8]+=((h>>>8)&255)/255-.5;n++}
   return Array.from(v,x=>Math.min(1,Math.max(0,.5+1.3*Math.tanh(x*3/Math.sqrt(n+1)))))}
 
-const SEED=["知らない駅のホームで祖母が海の色の傘をさしていた","階段をのぼるたびに部屋が増えていく","夜のプールに金魚が泳いでいた","誰かの誕生日なのに名前が思い出せない、風船だけがある","空に大きな輪がかかっていた","白い廊下の先で昔の犬が待っていた","海の底の町で街灯だけが灯っていた","光の中から呼ばれて振り返ると夕方の台所","落ちていく夢なのに怖くなかった","実家の寝室のベッドに知らない人が座っていた","雨の日の学校の廊下にテレビが置いてあった","会ったことのない人をずっと前から知っていた","草原の真ん中にドアだけが立っていた","暗闇の遠くで自販機がひとつ灯っていた","雪の降る夜の海","知らない誰かの手を握っていた","エレベーターが横に動き出した","雨の音がするのに晴れていた","生まれる前の夏休みの公園を覚えている","大きな木の下でぬいぐるみが眠っていた","水平線が円になって閉じていった","誰もいない遊園地","教室の時計が逆に回っていた","夜明けの病院でチャイムが鳴り止まない","団地の公園で猫がこちらを見ていた","廊下の蛍光灯がずっと鳴っている","霧の部屋に椅子がひとつ","水没したショッピングモールに花が咲いていた"];
+const SEED=["知らない駅のホームで祖母が海の色の傘をさしていた","階段をのぼるたびに部屋が増えていく","夜のプールに金魚が泳いでいた","誰かの誕生日なのに名前が思い出せない、風船だけがある","空に大きな輪がかかっていた","白い廊下の先で昔の犬が待っていた","海の底の町で街灯だけが灯っていた","光の中から呼ばれて振り返ると夕方の台所","落ちていく夢なのに怖くなかった","実家の寝室のベッドに知らない人が座っていた","雨の日の学校の廊下にテレビが置いてあった","会ったことのない人をずっと前から知っていた","草原の真ん中にドアだけが立っていた","暗闇の遠くで自販機がひとつ灯っていた","雪の降る夜の海","知らない誰かの手を握っていた","エレベーターが横に動き出した","雨の音がするのに晴れていた","生まれる前の夏休みの公園を覚えている","大きな木の下でぬいぐるみが眠っていた","水平線が円になって閉じていった","誰もいない遊園地","教室の時計が逆に回っていた","夜明けの病院でチャイムが鳴り止まない","団地の公園で猫がこちらを見ていた","廊下の蛍光灯がずっと鳴っている","霧の部屋に椅子がひとつ","水没したショッピングモールに花が咲いていた","テストの日なのに教科書が全部白紙だった","終電の駅のホームで誰かを待っていた","閉店後のデパートのエスカレーターだけが動いていた","空を泳ぐように飛んでいた","ビルの隙間をずっと落ちていく","ホテルの廊下に同じ番号のドアが並んでいた","観覧車から知らない町を見下ろした","公衆電話が鳴っていて出たら自分の声だった","大きな月が校庭すれすれに浮かんでいた","水族館のクラゲが空に浮かんでいた","誰もいない音楽室でピアノが鳴っていた","空から大きな目がこちらを見ていた","シャボン玉の中に部屋があった","鏡の中のもう一人の自分が手を振った","知らない廊下で何かに追いかけられた","亡くなった祖父が普通に夕飯を食べていた","家に知らない部屋が増えていた","雲の上に電車が走っていた","夕方の教室に羽が落ちていた","公園のブランコがひとりでに揺れていた"];
 const SEEDS=SEED.map(s=>({v:vec(s),f:keywords(s)}));
 const KEY="dwo_rec_v3";let local=[];try{local=(JSON.parse(localStorage.getItem(KEY)||"[]")).map(r=>({v:r.v,f:cleanF(r.f)})).filter(r=>Array.isArray(r.v)&&r.v.length===8&&r.f)}catch(e){local=[]}
 let shared=[],myRec={vs:[],fs:[]},DB=null,UID=null,sharedOK=false;
@@ -312,6 +364,30 @@ updStatus();
     sharedOK=true;updStatus()},()=>{clearTimeout(to);sharedOK=false;updStatus()})}catch(e){}})();
 function deposit(r){const v=r.v.map(n=>+n.toFixed(4)),f=r.f.map(n=>+(+n).toFixed(3));local.push({v,f});local=local.slice(-200);try{localStorage.setItem(KEY,JSON.stringify(local))}catch(e){}
   if(DB&&UID){const vs=[...myRec.vs,v].slice(-30),fs=[...myRec.fs,f].slice(-30);myRec={vs,fs};DB.doc("dreams/"+UID).set({vs,fs,t:Date.now()}).catch(()=>{DB=null;status("あなたの素材は、この端末の層にだけ沈みました")})}}
+/* ── 夢日記（本人がチェックした文章だけ） ── */
+const DKEY="dwo-diary";let myDiary=[],sharedDiary=[],diaryOK=false,DDB=null;
+try{myDiary=JSON.parse(localStorage.getItem(DKEY)||"[]").filter(e=>e&&typeof e.t==="string")}catch(e){}
+const cleanD=e=>e&&typeof e.t==="string"&&e.t.trim()?{t:e.t.slice(0,400),c:typeof e.c==="string"?e.c.slice(0,20):"",d:typeof e.d==="number"?e.d:0,m:Array.isArray(e.m)?e.m.filter(x=>typeof x==="string").slice(0,6).map(x=>x.slice(0,20)):[],id:typeof e.id==="string"?e.id.slice(0,40):""}:null;
+(async()=>{try{if(!window.claude)return;const db=await claude.use("db");if(!db)return;const u=await claude.use("user");const id=u?await u.id():null;if(!id)return;DDB={db,id};
+  db.collection("diary").limit(300).onSnapshot(s=>{sharedDiary=[];s.docs.forEach(d=>{const x=d.data();if(!x||!Array.isArray(x.e))return;x.e.slice(-60).forEach(e=>{const c=cleanD(e);if(c){c.own=d.id===id;sharedDiary.push(c)}});
+    if(d.id===id){myDiary=x.e.map(cleanD).filter(Boolean);try{localStorage.setItem(DKEY,JSON.stringify(myDiary))}catch(e){}}});diaryOK=true;if(!$("dDiary").hidden)renderDiary()},()=>{})}catch(e){}})();
+function saveDiary(){try{localStorage.setItem(DKEY,JSON.stringify(myDiary))}catch(e){}
+  if(DDB)DDB.db.doc("diary/"+DDB.id).set({e:myDiary.slice(-60).map(({t,c,d,m,id})=>({t,c,d,m,id})),t:Date.now()}).catch(()=>tip("夢日記","共有の一覧には届きませんでした。この端末にだけ残っています。",3500))}
+function addDiary(text,cat,mats){myDiary.push({t:text.slice(0,400),c:cat||"",d:Date.now(),m:mats.slice(0,6),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)});myDiary=myDiary.slice(-60);saveDiary()}
+let dyMode="all";
+function renderDiary(){const L=$("dyList");L.textContent="";
+  const mine=myDiary.map(e=>({...e,own:true}));
+  let list=dyMode==="mine"?mine:(diaryOK?sharedDiary:mine);list=[...list].sort((a,b)=>b.d-a.d);
+  $("dyCount").textContent=`${list.length} 件`;$("dySrc").textContent=diaryOK?"共有の夢日記":"この端末の夢日記";
+  if(!list.length){const p=document.createElement("div");p.className="empty";p.textContent=dyMode==="mine"?"まだ何も残していません。入力画面で「夢日記に残す」にチェックを入れると、ここに並びます。":"まだ誰の夢日記もありません。";L.appendChild(p);return}
+  list.forEach(e=>{const it=document.createElement("div");it.className="dy";const h=document.createElement("div");h.className="h";
+    const dt=document.createElement("span");const D=new Date(e.d);dt.textContent=e.d?`${D.getFullYear()}.${D.getMonth()+1}.${D.getDate()}`:"";h.appendChild(dt);
+    if(e.c){const c=document.createElement("span");c.className="c";c.textContent=e.c;h.appendChild(c)}
+    if(e.own){const o=document.createElement("span");o.textContent="あなた";h.appendChild(o);const b=document.createElement("button");b.textContent="消す";b.onclick=()=>{myDiary=myDiary.filter(x=>!(x.id===e.id&&x.d===e.d));saveDiary();if(!diaryOK||dyMode==="mine")renderDiary()};h.appendChild(b)}
+    const t=document.createElement("p");t.textContent=e.t;it.append(h,t);
+    if(e.m&&e.m.length){const m=document.createElement("div");m.className="m";m.textContent="夢の層に沈んだ素材："+e.m.join("・");it.appendChild(m)}
+    L.appendChild(it)})}
+function openDiary(mode){if(mode)dyMode=mode;$("dyAll").setAttribute("aria-pressed",String(dyMode==="all"));$("dyMine").setAttribute("aria-pressed",String(dyMode==="mine"));renderDiary();openDlg("dDiary")}
 function poolNow(){const others=shared.filter(e=>!e.own);return[...SEEDS,...(sharedOK?others:local)]}
 
 /* ───────── 3D夢景（レイマーチング） ───────── */
@@ -363,11 +439,40 @@ float shape(vec3 q,float ty,float k){
  if(ty<14.5)return min(min(sdCap(q,vec3(0.),vec3(0.,3.,0.),.05),sdCap(q,vec3(0.,3.,0.),vec3(-.5,3.1,0.),.04)),sdBox(q-vec3(-.55,3.02,0.),vec3(.15,.05,.08)));
  if(ty<15.5){vec3 c=q-vec3(0.,1.3,0.);return length(vec2(length(c.xy)-1.,c.z))-.08;}
  if(ty<16.5)return sdBox(q-vec3(0.,.92,0.),vec3(.45,.9,.34))-.02;
- float b=length(q-vec3(0.,.36,0.))-.3;b=smin(b,length(q-vec3(0.,.8,0.))-.22,.06);b=min(b,length(vec3(abs(q.x)-.16,q.y-.98,q.z))-.08);b=min(b,length(vec3(abs(q.x)-.18,q.y-.1,q.z+.12))-.1);
+ if(ty<17.5){float b=length(q-vec3(0.,.36,0.))-.3;b=smin(b,length(q-vec3(0.,.8,0.))-.22,.06);b=min(b,length(vec3(abs(q.x)-.16,q.y-.98,q.z))-.08);b=min(b,length(vec3(abs(q.x)-.18,q.y-.1,q.z+.12))-.1);
  return min(b,sdCap(vec3(abs(q.x),q.y,q.z),vec3(.2,.5,0.),vec3(.34,.3,-.1),.07));}
-vec4 objL(vec3 p){float k=floor(p.z/OBZ+.5);float zc=k*OBZ;float sd=mod(k,2.)<.5?-1.:1.;vec2 b=vec2(sd*OBX,zc);
- vec3 q=p-vec3(b.x,GROUND(b),b.y);q.xz=rot(sd*.5+.6)*q.xz;return vec4(q/OBS,k);}
-vec2 objD(vec3 p){if(Ob.x<.5)return vec2(1000.,0.);vec4 l=objL(p);float ty=obT(l.w);float d=shape(l.xyz,ty,l.w)*OBS;float bd=OBZ*.5-abs(p.z-l.w*OBZ);return vec2(min(d,bd+.2),ty);}
+ if(ty<18.5){vec3 l=vec3(abs(q.x)-.3,q.y,abs(q.z)-.2);return min(sdBox(q-vec3(0.,.74,0.),vec3(.36,.025,.25)),sdBox(l-vec3(0.,.37,0.),vec3(.02,.37,.02)));}
+ if(ty<19.5){float sh=max(sdBox(q-vec3(0.,1.15,0.),vec3(.45,1.15,.45)),-sdBox(q-vec3(0.,1.15,0.),vec3(.42,1.2,.42)));return min(sh,sdBox(q-vec3(0.,1.3,.3),vec3(.15,.2,.08)));}
+ if(ty<20.5){vec3 l=vec3(abs(q.x)-.8,q.y,abs(q.z)-.25);float fr=min(sdCap(l,vec3(0.),vec3(0.,2.,-.25),.04),sdCap(q,vec3(-.8,2.,0.),vec3(.8,2.,0.),.04));vec3 s=q-vec3(0.,2.,0.);s.yz=rot(sin(T*1.2+k)*.5)*s.yz;
+  return min(fr,min(sdBox(s-vec3(0.,-1.4,0.),vec3(.25,.03,.12)),sdBox(vec3(abs(s.x)-.22,s.y+.7,s.z),vec3(.01,.7,.01))));}
+ if(ty<21.5){vec3 c=q-vec3(0.,3.4,0.);float a=T*.15,rl=length(c.xy),gi=.7854;float rim=length(vec2(rl-2.6,c.z))-.06;
+  float an=atan(c.y,c.x)-a;float sp=max(max(abs(sin(an*4.))*rl-.03,rl-2.6),abs(c.z)-.04);
+  float ang=floor(an/gi+.5)*gi+a;vec2 gp=vec2(cos(ang),sin(ang))*2.6;float gon=sdBox(c-vec3(gp.x,gp.y-.35,0.),vec3(.22,.25,.22));
+  vec3 lq=vec3(abs(q.x)-1.,q.y,q.z);return min(min(rim,sp),min(gon,sdCap(lq,vec3(0.),vec3(-1.,3.4,0.),.06)));}
+ if(ty<22.5)return length(q-vec3(0.,1.8+sin(T*.7+k)*.15,0.))-.55;
+ if(ty<23.5){vec3 c=q-vec3(0.,1.5,0.);c.x=abs(c.x);c.xy=rot(sin(T*3.+k)*.4+.5)*c.xy;return sdEll(c-vec3(.6,0.,0.),vec3(.6,.12,.3));}
+ if(ty<24.5){float d=1000.;for(int i=0;i<4;i++){float fi=float(i);vec3 c=vec3(sin(fi*1.7+T*.3)*.6,1.+fi*.45+sin(T*.8+fi)*.2,cos(fi*2.3)*.4);d=min(d,abs(length(q-c)-(.18+fi*.05))-.004);}return d;}
+ if(ty<25.5)return sdBox(q-vec3(0.,1.4,0.),vec3(1.3,1.3,3.5))-.15;
+ if(ty<26.5)return min(sdBox(q-vec3(0.,.65,0.),vec3(.75,.65,.3)),sdBox(q-vec3(0.,.75,-.38),vec3(.72,.04,.12)));
+ if(ty<27.5)return min(sdCap(q,vec3(0.,.3,0.),vec3(0.,1.35,0.),.2),length(q-vec3(0.,1.68,0.))-.16);
+ if(ty<28.5)return length(q-vec3(0.,3.,0.))-1.3;
+ vec3 c=q-vec3(0.,1.6+sin(T*.6+k)*.25,0.);float bell=max(max(length(c)-.5,-c.y),-(length(c-vec3(0.,-.1,0.))-.42));float tt=1000.;
+ for(int i=0;i<5;i++){float fi=float(i);vec3 a=vec3(cos(fi*1.26)*.3,0.,sin(fi*1.26)*.3);tt=min(tt,sdCap(c,a,a+vec3(sin(T+fi)*.1,-1.1,cos(T*.8+fi)*.1),.02));}
+ return min(bell,tt);}
+#ifndef OBC
+#define OBC 0.
+#endif
+#define OSC (OBS*(1.+Ob.w))
+#ifdef OBVERT
+vec4 objL(vec3 p){float k=floor(p.y/OBZ+.5);float yc=k*OBZ;float sd=mod(k,2.)<.5?-1.:1.;
+ vec3 q=p-vec3(OBC+sd*OBX,yc,0.);q.xz=rot(sd*.5+.6)*q.xz;return vec4(q/OSC,k);}
+float objBD(vec3 p,float k){return OBZ*.5-abs(p.y-k*OBZ);}
+#else
+vec4 objL(vec3 p){float k=floor(p.z/OBZ+.5);float zc=k*OBZ;float sd=mod(k,2.)<.5?-1.:1.;vec2 b=vec2(OBC+sd*OBX,zc);
+ vec3 q=p-vec3(b.x,GROUND(b),b.y);q.xz=rot(sd*.5+.6)*q.xz;return vec4(q/OSC,k);}
+float objBD(vec3 p,float k){return OBZ*.5-abs(p.z-k*OBZ);}
+#endif
+vec2 objD(vec3 p){if(Ob.x<.5)return vec2(1000.,0.);vec4 l=objL(p);float ty=obT(l.w);float d=shape(l.xyz,ty,l.w)*OSC;return vec2(min(d,objBD(p,l.w)+.2),ty);}
 float map(vec3 p){return min(smap(p),objD(p).x);}
 `;
 const COMMON=`
@@ -381,6 +486,9 @@ const MAIN=`
 #endif
 #ifndef WFREQ
 #define WFREQ 3.
+#endif
+#ifndef ROLL
+#define ROLL sin(T*.13)*.02
 #endif
 vec3 objShade(vec3 p,vec3 n,vec3 rd,float ty){vec4 l=objL(p);vec3 q=l.xyz;float k=l.w;vec3 al=vec3(.8),em=vec3(0.);
  if(ty<1.5)al=vec3(.03,.03,.035);
@@ -398,11 +506,23 @@ vec3 objShade(vec3 p,vec3 n,vec3 rd,float ty){vec4 l=objL(p);vec3 q=l.xyz;float 
  else if(ty<14.5){al=vec3(.35);if(q.y>2.95&&q.x<-.4)em=vec3(1.,.85,.55)*4.;}
  else if(ty<15.5)al=vec3(.75,.1,.07);
  else if(ty<16.5){al=vec3(.85,.86,.88);if(q.z<-.32&&q.y>.5&&q.y<1.6&&abs(q.x)<.38){float r=step(.5,fract(q.y*6.));em=mix(vec3(.9,.95,1.)*1.3,vec3(.9,.2,.25)*1.2,r*step(.7,h2(floor(q.xy*vec2(8.,6.))+k)));}}
- else al=vec3(.6,.42,.26)*(.85+.3*n2(q.xy*40.));
+ else if(ty<17.5)al=vec3(.6,.42,.26)*(.85+.3*n2(q.xy*40.));
+ else if(ty<18.5)al=vec3(.6,.45,.3);
+ else if(ty<19.5){al=vec3(.5,.75,.55);em=vec3(.3,.6,.4)*.25;if(abs(q.y-1.3)<.2&&q.z>.2)al=vec3(.2);}
+ else if(ty<20.5)al=q.y>1.?vec3(.5):vec3(.75,.2,.15);
+ else if(ty<21.5){al=vec3(.9,.9,.95);vec3 c=q-vec3(0.,3.4,0.);if(abs(length(c.xy)-2.6)<.12)em=.5+.5*cos(6.2831*(atan(c.y,c.x)/6.2831+T*.1+vec3(0.,.33,.67)));}
+ else if(ty<22.5){vec3 nn=normalize(q-vec3(0.,1.8+sin(T*.7+k)*.15,0.));float ir=length(nn.xy);al=vec3(.95);if(nn.z<0.&&ir<.45){al=vec3(.25,.45,.6);if(ir<.2)al=vec3(0.);}}
+ else if(ty<23.5)al=vec3(1.);
+ else if(ty<24.5){al=vec3(.9);em=.35*(.5+.5*cos(6.2831*(dot(n,vec3(.3,.6,.2))*2.+T*.2+vec3(0.,.33,.67))));}
+ else if(ty<25.5){al=vec3(.8,.82,.85);if(abs(q.y-1.7)<.35&&abs(n.x)>.5&&fract(q.z*.8)>.2)em=vec3(1.,.95,.8)*1.5;if(abs(q.y-.9)<.08)al=vec3(.2,.4,.8);}
+ else if(ty<26.5){al=vec3(.04);if(abs(q.y-.79)<.03&&q.z<-.3)al=fract(q.x*12.)>.25?vec3(.95):vec3(.05);}
+ else if(ty<27.5)al=vec3(.97,.97,.98);
+ else if(ty<28.5){al=vec3(1.,.95,.8);em=vec3(1.,.95,.75)*.9*(.8+.2*n2(q.xy*3.));}
+ else{al=vec3(.9,.8,1.);em=vec3(.6,.5,1.)*.6;}
  float o=ao(p,n);return al*(AMB*(.45+.55*(.5+.5*n.y))*o+KEYC*max(dot(n,KEYD),0.)*(.5+.5*o))+em;}
 vec3 shade(vec3 ro,vec3 rd,out float t){gO=ro;t=march(ro,rd,TMAX);if(t>=TMAX-.01)return fogit(bg(rd),TMAX,rd);vec3 p=ro+rd*t;vec3 n=nor(p);vec2 od=objD(p);
  return fogit(od.x<.01?objShade(p,n,rd,od.y):light(p,n,rd,t),t,rd);}
-void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro,ta;camPath(ro,ta);vec3 rd=cam(ro,ta,sin(T*.13)*.02)*normalize(vec3(uv,1.2));
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro,ta;camPath(ro,ta);vec3 rd=cam(ro,ta,ROLL)*normalize(vec3(uv,1.2));
 float t;vec3 c=shade(ro,rd,t);
 #ifdef WATER
 float wl=waterLevel();
@@ -523,7 +643,117 @@ vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 M=MOON();vec3 al=vec3(.65,.1,.07)
 return al*(vec3(.7,.8,1.)*1.2*max(dot(n,M),0.)+vec3(.12,.14,.25)*(.6+.4*n.y))+vec3(.4,.5,.8)*pow(1.-max(dot(n,-rd),0.),3.)*.3;}
 void camPath(out vec3 ro,out vec3 ta){ro=vec3(sin(T*.05),1.2+sin(T*.5)*.06,14.+sin(T*.02)*8.);ta=vec3(0.,2.,38.);}
 float waterLevel(){return 0.;}
-vec3 underTint(vec3 c,vec3 fp,float d){return vec3(.005,.01,.02);}`}
+vec3 underTint(vec3 c,vec3 fp,float d){return vec3(.005,.01,.02);}`},
+{steps:80,k:.85,tmax:30,water:1,defs:"#define OBX .7\n#define OBZ 4.\n#define OBS .9\n#define GROUND(b) 0.\n#define AMB vec3(.45,.42,.4)\n#define KEYC vec3(1.4,1.1,.8)\n#define KEYD SUN()\n",map:`
+vec3 SUN(){return normalize(vec3(-1.,.35+P.y*.1,.25));}
+float desks(vec3 p){vec3 q=p;q.x=mod(p.x+.7,1.4)-.7;q.z=mod(p.z,1.6)-.8;
+float d=sdBox(q-vec3(0.,.72,0.),vec3(.32,.025,.22));
+d=min(d,sdBox(vec3(abs(q.x)-.28,q.y-.36,abs(q.z)-.18),vec3(.02,.36,.02)));
+d=min(d,sdBox(q-vec3(0.,.42,-.45),vec3(.2,.02,.17)));d=min(d,sdBox(q-vec3(0.,.66,-.62),vec3(.2,.2,.015)));
+return max(d,sdBox(p-vec3(0.,.6,-1.),vec3(3.4,.9,4.)));}
+float smap(vec3 p){float room=-sdBox(p-vec3(0.,1.5,0.),vec3(4.,1.5,6.));
+float board=sdBox(p-vec3(0.,1.6,5.97),vec3(2.4,.65,.04));
+float clk=max(length(p.xy-vec2(0.,2.62))-.22,abs(p.z-5.96)-.04);
+return min(min(room,desks(p)),min(board,clk));}`,body:`
+float lit(vec3 p){vec3 S=SUN();if(p.x<-3.95)return 1.;float s=(-3.98-p.x)/S.x;vec3 q=p+S*s;float wz=mod(q.z+6.,2.5)-1.25;return smoothstep(0.,.05,.85-abs(wz))*smoothstep(0.,.05,.65-abs(q.y-1.7))*step(abs(q.z),5.5);}
+vec3 bg(vec3 rd){return vec3(.9,.8,.7);}
+vec3 fogit(vec3 c,float t,vec3 rd){float L=min(t,10.),acc=0.;float j=h2(gl_FragCoord.xy+fract(T));for(int i=0;i<8;i++){acc+=lit(gO+rd*L*(float(i)+j)/8.);}acc/=8.;
+return mix(c,vec3(.75,.68,.6),1.-exp(-t*(.02+P.z*.04)))+vec3(1.,.8,.55)*acc*L*.03*(.5+P.z);}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 S=SUN();vec3 al;vec3 em=vec3(0.);
+if(p.x<-3.97){float wz=mod(p.z+6.,2.5)-1.25;if(abs(wz)<.85&&abs(p.y-1.7)<.65){float g=(p.y-1.05)/1.3;return mix(vec3(1.,.55,.35),vec3(.6,.7,.95),g)*(1.6+P.y*.5);}al=vec3(.85,.82,.74);}
+else if(p.z>5.9&&abs(p.x)<2.4&&abs(p.y-1.6)<.65){al=vec3(.12,.25,.18)*(.8+.4*n2(p.xy*8.));al+=step(.985,n2(p.xy*vec2(40.,6.)))*.5;}
+else if(p.z>5.9&&length(p.xy-vec2(0.,2.62))<.22){vec2 c=p.xy-vec2(0.,2.62);float a=atan(c.x,c.y);al=(abs(fract((a-T*.4)/6.2831)-.5)<.015&&length(c)<.17)?vec3(0.):vec3(.95);}
+else if(desks(p)<.01){al=p.y>.7?vec3(.62,.46,.3):vec3(.35,.36,.38);}
+else if(p.y<.02){al=vec3(.55,.38,.22)*(.8+.25*h2(vec2(floor(p.x*5.),0.)))*(.85+.15*n2(vec2(p.x*5.,p.z*20.)));}
+else if(p.y>2.98){al=vec3(.9);if(abs(mod(p.z,3.)-1.5)<.12&&abs(abs(p.x)-1.5)<.8)em=vec3(1.,1.,.95)*2.5;}
+else al=vec3(.88,.85,.78);
+float o=ao(p,n);
+return al*(vec3(1.,.8,.6)*2.6*lit(p)*max(dot(n,S),0.)+vec3(.55,.55,.6)*.45*o+vec3(1.,.95,.9)*.25*o*max(n.y,0.))+em;}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(sin(T*.05)*1.4+.7,1.35,-5.3+sin(T*.04)*.5);ta=vec3(sin(T*.06)*.8,1.25,6.);}
+float waterLevel(){return Q.x>0.?Q.x*.5:-1000.;}
+vec3 underTint(vec3 c,vec3 fp,float d){return mix(c*vec3(.6,.8,.85)*(1.+caus(fp.xz*2.)*.5),vec3(.2,.35,.4),1.-exp(-d));}`},
+{steps:80,k:.85,tmax:60,water:1,defs:"#define OBC -.9\n#define OBX 1.4\n#define OBZ 7.\n#define OBS 1.\n#define GROUND(b) 0.\n#define AMB vec3(.2,.24,.32)\n#define KEYC vec3(.9,.95,1.)\n#define KEYD vec3(0.,1.,0.)\n",map:`
+float camZ(){return T*(.5+P.w);}
+float trainZ(){return camZ()+70.-mod(T*24.,160.);}
+float smap(vec3 p){float plat=sdBox2(vec2(p.x+1.,p.y+.6),vec2(2.2,.6));
+float bed=p.y+1.25;
+float rail=sdBox2(vec2(abs(p.x-2.7)-.72,p.y+1.12),vec2(.04,.07));
+float roof=sdBox2(vec2(p.x+.6,p.y-3.4),vec2(3.,.1));
+float pil=sdBox(vec3(p.x+1.4,p.y-1.7,mod(p.z,6.)-3.),vec3(.13,1.7,.13));
+float bz=mod(p.z+3.,6.)-3.;float bench=min(sdBox(vec3(p.x+2.3,p.y-.45,bz),vec3(.22,.04,.8)),sdBox(vec3(p.x+2.5,p.y-.75,bz),vec3(.03,.28,.8)));
+float sgn2=sdBox(vec3(p.x+.2,p.y-2.85,mod(p.z+1.5,12.)-6.),vec3(.7,.2,.05));
+float tr=sdBox(p-vec3(2.7,.55,trainZ()),vec3(1.35,1.6,30.))-.15;
+return min(min(min(plat,bed),min(rail,roof)),min(min(pil,bench),min(sgn2,tr)));}`,body:`
+vec3 bg(vec3 rd){vec3 c=mix(vec3(.04,.05,.1),vec3(.12,.12,.2),pow(1.-max(rd.y,0.),3.));vec2 sp=floor(vec2(atan(rd.x,rd.z)*120.,rd.y*200.));c+=step(.985,h2(sp))*step(rd.y,.05)*step(-.05,rd.y)*mix(vec3(1.,.8,.5),vec3(.6,.8,1.),h2(sp+1.))*.8;return c;}
+vec3 fogit(vec3 c,float t,vec3 rd){return mix(c,vec3(.08,.09,.14),1.-exp(-t*(.03+P.z*.05)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al;vec3 em=vec3(0.);float tz=trainZ();
+if(abs(p.x-2.7)<1.6&&p.y>-1.&&abs(p.z-tz)<30.3){al=vec3(.7,.72,.75);if(abs(p.y-1.)<.45&&abs(n.x)>.5){float w=fract(p.z/1.6);if(w>.15&&w<.85)em=vec3(1.,.95,.8)*1.8;}}
+else if(p.y>3.25&&n.y<-.5){al=vec3(.5);if(abs(p.x+.6)<.12)em=vec3(.95,1.,1.)*3.;}
+else if(abs(p.y-2.85)<.21&&abs(p.x+.2)<.71){al=vec3(.1);if(abs(n.z)>.5)em=vec3(.85,.9,1.)*1.4*step(.3,fract(p.x*2.));}
+else if(abs(p.y)<.02&&p.x<1.2){al=vec3(.45,.45,.47)*(.85+.2*n2(p.xz*10.));if(abs(p.x-.85)<.14)al=vec3(.85,.7,.15);}
+else if(p.y<-1.)al=vec3(.18,.15,.13)*(.7+.5*n2(p.xz*6.));
+else if(abs(p.x+1.4)<.14)al=vec3(.15,.3,.25);
+else al=vec3(.35,.35,.37);
+float o=ao(p,n);vec3 c=al*AMB*o*1.2;
+float zl=floor(p.z/3.+.5)*3.;for(int i=-1;i<=1;i++){vec3 l=vec3(-.6,3.25,zl+3.*float(i))-p;float d2=dot(l,l);c+=al*vec3(.9,.95,1.)*1.8*max(dot(n,normalize(l)),0.)/(1.+d2*.35)*(.5+.5*o);}
+return c+em;}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(-.6+sin(T*.1)*.3,1.55,camZ());ta=ro+vec3(.7+sin(T*.07)*.4,-.15,2.);}
+float waterLevel(){return Q.x>0.?Q.x*.35-.2:-1000.;}
+vec3 underTint(vec3 c,vec3 fp,float d){return mix(c*vec3(.4,.6,.7),vec3(.03,.06,.1),1.-exp(-d*.7));}`},
+{steps:90,k:.85,tmax:70,water:1,defs:"#define OBX 1.6\n#define OBZ 10.\n#define OBS 1.2\n#define GROUND(b) 0.\n#define AMB vec3(.6,.58,.55)\n#define KEYC vec3(1.,.97,.9)\n#define KEYD vec3(0.,1.,0.)\n",map:`
+float plant(vec3 p){return length(vec3(abs(p.x)-4.5,p.y-.9,mod(p.z+5.,10.)-5.))-.7;}
+float smap(vec3 p){float hall=-max(abs(p.x)-9.,abs(p.y-6.)-6.);
+float gal=min(sdBox2(vec2(abs(p.x)-7.5,p.y-4.),vec2(1.5,.15)),sdBox2(vec2(abs(p.x)-7.5,p.y-8.),vec2(1.5,.15)));
+float par=min(sdBox2(vec2(abs(p.x)-6.05,p.y-4.6),vec2(.04,.45)),sdBox2(vec2(abs(p.x)-6.05,p.y-8.6),vec2(.04,.45)));
+float pil=sdBox(vec3(abs(p.x)-6.,p.y-6.,mod(p.z,10.)-5.),vec3(.3,6.,.3));
+vec3 f=p;f.z=mod(p.z,40.)-20.;float r=length(f.xz);float basin=max(abs(r-2.1)-.12,p.y-.55);float spout=sdCap(f,vec3(0.),vec3(0.,1.6,0.),.12);
+vec3 e=f-vec3(-3.5,2.,8.);e.yz=mat2(.894,-.447,.447,.894)*e.yz;float esc=sdBox(e,vec3(.7,.12,4.5));
+return min(min(min(hall,gal),min(par,pil)),min(min(basin,spout),min(esc,plant(p))));}`,body:`
+vec3 bg(vec3 rd){return vec3(.95,.95,1.);}
+vec3 fogit(vec3 c,float t,vec3 rd){return mix(c,vec3(.85,.84,.86),1.-exp(-t*(.012+P.z*.03)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al;vec3 em=vec3(0.);
+if(p.y>11.9){al=vec3(.9);if(abs(mod(p.z,8.)-4.)<2.5&&abs(p.x)<5.)em=vec3(1.,1.,1.05)*3.;}
+else if(p.y<.02){vec2 g=floor(p.xz);al=mod(g.x+g.y,2.)<.5?vec3(.86,.82,.74):vec3(.7,.62,.55);}
+else if(abs(abs(p.x)-6.05)<.06&&(abs(p.y-4.6)<.46||abs(p.y-8.6)<.46)){al=vec3(.42,.5,.53);em=vec3(.06,.09,.1);}
+else if((abs(p.y-3.88)<.07||abs(p.y-7.88)<.07)&&abs(p.x)>5.9&&abs(p.x)<6.2){float h=h2(vec2(floor(p.z/3.),floor(p.y)));em=(h>.5?vec3(1.,.35,.7):vec3(.3,.9,1.))*2.;al=vec3(0.);}
+else if(plant(p)<.02)al=vec3(.15,.4,.15)*(.7+.6*n2(p.xy*8.));
+else al=vec3(.9,.88,.85);
+float o=ao(p,n);return al*(AMB*(.6+.4*n.y)*o+KEYC*.5*max(n.y,0.)*o)+em;}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(3.+sin(T*.08)*.6,1.6,T*(.6+P.w));ta=ro+vec3(-1.5+sin(T*.05)*1.5,.9,4.);}
+float waterLevel(){return Q.x>0.?Q.x*.5:-1000.;}
+vec3 underTint(vec3 c,vec3 fp,float d){return mix(c*vec3(.5,.8,.85)*(1.+caus(fp.xz)*.5),vec3(.25,.5,.55),1.-exp(-d*.8));}`},
+{steps:80,k:.8,tmax:90,water:0,defs:"#define OBX 3.\n#define OBZ 14.\n#define OBS 1.6\n#define GROUND(b) (cl(b)+1.2)\n#define AMB vec3(.6,.7,.85)\n#define KEYC vec3(1.5,1.35,1.1)\n#define KEYD SUN()\n#define ROLL sin(T*.23)*.12\n",map:`
+vec3 SUN(){return normalize(vec3(.3,.25+.3*(P.y*.5+.5),1.));}
+float cl(vec2 q){return fbm3(q*.05+vec2(0.,T*.01))*5.-5.;}
+float smap(vec3 p){return (p.y-cl(p.xz)-(n2(p.xz*.6)-.5)*.4)*.5;}`,body:`
+vec3 hor(){float e=clamp(SUN().y*2.,0.,1.);return mix(vec3(.95,.62,.5),vec3(.62,.74,.92),e);}
+vec3 bg(vec3 rd){vec3 S=SUN();vec3 c=mix(hor(),vec3(.22,.4,.82),pow(max(rd.y,0.),.5));float sd=max(dot(rd,S),0.);c+=vec3(1.,.9,.7)*(pow(sd,300.)*6.+pow(sd,5.)*.4);return c;}
+vec3 fogit(vec3 c,float t,vec3 rd){return mix(c,hor(),1.-exp(-t*(.006+P.z*.012)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 S=SUN();float o=ao(p,n);float h=clamp((p.y+5.)/5.,0.,1.);
+return vec3(.82,.82,.86)*(vec3(1.,.88,.75)*.85*(.25+.75*max(dot(n,S),0.))+vec3(.4,.5,.72)*.45*o)*(.35+.65*h);}
+void camPath(out vec3 ro,out vec3 ta){float z=T*(1.4+P.w*2.);ro=vec3(sin(T*.1)*3.,1.5+sin(T*.3)*.6,z);ta=ro+vec3(sin(T*.07)*2.,-.35,5.);}`},
+{steps:70,k:.85,tmax:60,water:0,defs:"#define OBVERT\n#define OBX 1.9\n#define OBZ 8.\n#define OBS 1.\n#define GROUND(b) 0.\n#define AMB vec3(.3,.3,.38)\n#define KEYC vec3(1.,.9,.8)\n#define KEYD normalize(vec3(.3,1.,.2))\n#define ROLL T*.12\n",map:`
+float smap(vec3 p){float w=min(3.-abs(p.x),3.-abs(p.z));float led=max(w-.35,abs(mod(p.y,4.)-2.)-.06);return min(w,led);}`,body:`
+vec3 bg(vec3 rd){return mix(vec3(.02,.02,.05),vec3(.5,.55,.8),smoothstep(-.2,1.,rd.y));}
+vec3 fogit(vec3 c,float t,vec3 rd){return mix(c,mix(vec3(.05,.05,.1),vec3(.6,.6,.8),smoothstep(-.5,.5,rd.y)),1.-exp(-t*(.03+P.z*.04)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){float u=abs(n.x)>.5?p.z:p.x;vec2 c=vec2(u*.8,p.y*.5);vec2 id=floor(c),f=fract(c);vec3 al=vec3(.5,.5,.52)*(.8+.3*n2(c*3.));vec3 em=vec3(0.);
+if(abs(n.y)<.5&&f.x>.2&&f.x<.8&&f.y>.25&&f.y<.8){float h=h2(id+Q.y);al=vec3(.08,.1,.14);if(h>.55)em=mix(vec3(1.,.8,.5),vec3(.7,.85,1.),h2(id+3.))*(1.2+sin(T*.5+h*20.)*.2);}
+float o=ao(p,n);return al*(AMB*o+KEYC*.4*max(n.y,0.))+em;}
+void camPath(out vec3 ro,out vec3 ta){float y=-T*(1.5+P.w*2.5);ro=vec3(sin(T*.2)*.4,y,cos(T*.17)*.4);ta=ro+vec3(sin(T*.3)*.6,-2.5,1.2);}`},
+{steps:80,k:.85,tmax:35,water:0,defs:"#define OBX .55\n#define OBZ 7.\n#define OBS .75\n#define GROUND(b) 0.\n#define AMB vec3(.4,.32,.25)\n#define KEYC vec3(1.,.8,.55)\n#define KEYD normalize(vec3(0.,1.,.3))\n",map:`
+float smap(vec3 p){float c=min(min(p.y,2.6-p.y),1.2-abs(p.x));float zc=mod(p.z+(p.x>0.?1.25:0.),2.5)-1.25;
+return max(c,-sdBox(vec3(abs(p.x)-1.27,p.y-1.05,zc),vec3(.1,1.05,.45)));}`,body:`
+vec3 bg(vec3 rd){return vec3(.1,.07,.05);}
+vec3 fogit(vec3 c,float t,vec3 rd){return mix(c,vec3(.12,.08,.05),1.-exp(-t*(.035+P.z*.05)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al;vec3 em=vec3(0.);float off=p.x>0.?1.25:0.;float zc=mod(p.z+off,2.5)-1.25;float id=floor((p.z+off)/2.5)+(p.x>0.?100.:0.);
+if(p.y<.02){vec2 g=abs(fract(p.xz*1.4)-.5);float dm=g.x+g.y;al=dm<.25?vec3(.5,.08,.08):(dm<.32?vec3(.7,.55,.2):vec3(.25,.05,.06));al*=.8+.3*n2(p.xz*20.);}
+else if(p.y>2.58)al=vec3(.85,.8,.7);
+else if(abs(p.x)>1.16&&abs(zc)<.46&&p.y<2.12){al=vec3(.3,.17,.08)*(.8+.3*n2(vec2(p.y*30.,zc*3.)));if(abs(p.y-1.55)<.05&&abs(zc)<.08)em=vec3(1.,.8,.4)*1.5;if(h2(vec2(id,Q.y))>.82&&abs(zc+.4)<.05)em=vec3(1.,.85,.6)*3.;}
+else{al=vec3(.78,.7,.55)*(.9+.1*sin(p.z*40.));if(p.y<.9)al=vec3(.45,.3,.2);if(abs(p.x)>1.15&&abs(p.y-1.95)<.09&&abs(abs(zc)-.7)<.07)em=vec3(1.,.8,.5)*2.;}
+float o=ao(p,n);vec3 c=al*AMB*o;
+float zl=floor(p.z/2.5+.5)*2.5;for(int i=-1;i<=1;i++){for(int s=0;s<2;s++){float sx=s==0?-1.1:1.1;vec3 l=vec3(sx,1.95,zl+2.5*float(i)+(s==0?.7:-.55))-p;float d2=dot(l,l);c+=al*vec3(1.,.75,.45)*1.3*max(dot(n,normalize(l)),0.)/(1.+d2*.9)*(.4+.6*o);}}
+return c+em;}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(sin(T*.13)*.25,1.55,T*(.45+P.w*.8));ta=ro+vec3(sin(T*.09)*.2,-.05,2.);}`}
 ];
 const NS=SC.length;
 const buildFS=s=>HEAD+`#define STEPS ${s.steps}\n#define STEPK ${s.k}\n#define TMAX ${s.tmax.toFixed(1)}\n`+(s.water?"#define WATER\n":"")+s.defs+s.map+OBJ+COMMON+s.body+MAIN;
@@ -533,7 +763,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D S,F;uniform vec2 R;uniform float T,K,Z,RO,FL,SH;
+uniform sampler2D S,F,S2;uniform vec2 R;uniform float T,K,Z,RO,FL,SH;uniform vec4 FX;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 void main(){vec2 uv=gl_FragCoord.xy/R;vec2 px=1./R;float ar=R.x/R.y;
@@ -542,7 +772,9 @@ vec2 fl=vec2(n(uv*3.+vec2(T*.21,0.))-.5,n(uv*3.+vec2(5.2,T*.19))-.5)*FL+vec2(n(u
 vec2 pu=c+.5+fl;vec3 pv=texture2D(F,pu).rgb;
 vec3 bl=(texture2D(F,pu+vec2(px.x,0.)).rgb+texture2D(F,pu-vec2(px.x,0.)).rgb+texture2D(F,pu+vec2(0.,px.y)).rgb+texture2D(F,pu-vec2(0.,px.y)).rgb)*.25;
 pv=mix(pv,bl,SH);
-vec3 cu=(texture2D(S,uv+fl*.9).rgb*2.+texture2D(S,uv+fl*.9+vec2(px.x*1.5,0.)).rgb+texture2D(S,uv+fl*.9-vec2(0.,px.y*1.5)).rgb)*.25;
+vec2 su=uv;if(FX.y>.5)su.x=su.x>.5?1.-su.x:su.x;if(FX.x>.5)su.y=1.-su.y;
+vec3 cu=(texture2D(S,su+fl*.9).rgb*2.+texture2D(S,su+fl*.9+vec2(px.x*1.5,0.)).rgb+texture2D(S,su+fl*.9-vec2(0.,px.y*1.5)).rgb)*.25;
+if(FX.z>0.){vec3 cb=texture2D(S2,uv+fl*1.2).rgb;float mk=smoothstep(.42,.62,n(uv*FX.w+vec2(T*.03,T*.02))+(n(uv*FX.w*2.3-T*.02)-.5)*.5)*FX.z;cu=mix(cu,cb,mk);}
 float k=clamp(K*mix(.4,1.6,n(uv*4.+floor(T*5.)*1.7)),.035,1.);
 vec3 o=mix(pv,cu,k);float l=dot(o,vec3(.3,.59,.11));o=mix(vec3(l),o,.78);
 o+=(vec3(n(uv*R*.25+T*9.),n(uv*R*.25-T*7.),n(uv*R*.25+3.+T))-.5)*.035;
@@ -571,15 +803,15 @@ const cv=$("cv");const gl=cv.getContext("webgl",{preserveDrawingBuffer:true,anti
 const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 function shd(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
 function compile(fs){const f=shd(gl.FRAGMENT_SHADER,fs),v=shd(gl.VERTEX_SHADER,VS);if(!f||!v)return null;const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);
-  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(p));return null}const U={};["R","T","P","Q","Ob","W","S","F","K","Z","RO","FL","SH","gli","gy","dm","sf","O1","O2"].forEach(n=>U[n]=gl.getUniformLocation(p,n));return{p,U}}
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(p));return null}const U={};["R","T","P","Q","Ob","W","S","F","S2","FX","K","Z","RO","FL","SH","gli","gy","dm","sf","O1","O2"].forEach(n=>U[n]=gl.getUniformLocation(p,n));return{p,U}}
 const progs=[];const getProg=i=>{if(progs[i]===undefined)progs[i]=compile(buildFS(SC[i]));return progs[i]};
-let post=null,fbk=null,fS=null,tS=null,FT=[null,null],FB=[null,null],fi=0,W=0,H=0,sw=0,sh=0,budget=62000;
+let post=null,fbk=null,fS=null,tS=null,fS2=null,tS2=null,fN=0,FT=[null,null],FB=[null,null],fi=0,W=0,H=0,sw=0,sh=0,budget=62000;
 function mkTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sw,sh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);return t}
 function mkFB(t){const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return f}
 function alloc(){sw=Math.max(64,Math.round(Math.sqrt(budget*W/H)));sh=Math.max(64,Math.round(budget/sw));
-  [tS,...FT].forEach(t=>t&&gl.deleteTexture(t));[fS,...FB].forEach(f=>f&&gl.deleteFramebuffer(f));
-  tS=mkTex();fS=mkFB(tS);FT=[mkTex(),mkTex()];FB=[mkFB(FT[0]),mkFB(FT[1])]}
+  [tS,tS2,...FT].forEach(t=>t&&gl.deleteTexture(t));[fS,fS2,...FB].forEach(f=>f&&gl.deleteFramebuffer(f));
+  tS=mkTex();fS=mkFB(tS);tS2=mkTex();fS2=mkFB(tS2);FT=[mkTex(),mkTex()];FB=[mkFB(FT[0]),mkFB(FT[1])]}
 function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*d);cv.height=Math.round(H*d);if(gl)alloc()}
 if(gl){post=compile(POST);fbk=compile(FBK);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
 addEventListener("resize",size);size();
@@ -594,16 +826,19 @@ function makeClip(a,b,now){const v=a.v,u=b.v,fa=a.f,fb=b.f,seed=Math.abs((v.redu
   const tm=fa[2]>-2?fa[2]:(fb[2]>-2?fb[2]:Math.max(-1,Math.min(1,(v[2]-v[3])*1.4)));
   const hue=fa[3]>=0?fa[3]:fb[3];
   return{scene,os,hue:v[5]*.6+u[5]*.4,L:tm,fog:Math.min(1,v[6]+((fa[1]===3||fb[1]===3)?.7:0)),speed:v[7],weather:fa[1]||fb[1]||0,tint:hue>=0?hue:0,tintS:hue>=0?1:0,
-    flood:(fa[4]||fb[4])?.6+u[4]*.6:(u[4]>.75?.4:0),sd:(v[0]*37+u[1]*11)%50,seed,t0:now,dur:9000+fr(v[4]*9.1)*5000,off:fr(v[1]*13.7)*60}}
+    flood:(fa[4]||fb[4])?.6+u[4]*.6:(u[4]>.75?.4:0),sd:(v[0]*37+u[1]*11)%50,seed,t0:now,dur:9000+fr(v[4]*9.1)*5000,off:fr(v[1]*13.7)*60,
+    giant:Math.random()<.16?1.2+Math.random():0,flip:Math.random()<.07,mirror:Math.random()<.08}}
 const Y2=s=>`${1984+s%17}. ${1+s%12}.${String(1+(s>>3)%28).padStart(2,"0")}`,TM=s=>`${s%2?"PM":"AM"} ${1+(s>>2)%11}:${String((s>>5)%60).padStart(2,"0")}`;
 let cur=null,upcoming=null,clipN=0,mineQ=[],lastScene=-1,mixedSet=new Set(),seen=new Set();
 function pick(){const P=poolNow();return P[Math.random()*P.length|0]}
 function plan(now){let a=pick(),b=pick(),tries=0;
   if(mineQ.length&&clipN>=2&&Math.random()<.5){const m=mineQ.shift();Math.random()<.6?a=m:b=m}
   let c=makeClip(a,b,now);while((c.scene===lastScene||(gl&&getProg(c.scene)===null))&&tries++<8){a=pick();c=makeClip(a,b,now)}
-  c.a=a;c.b=b;return c}
+  c.a=a;c.b=b;
+  if(Math.random()<.55){let s=makeClip(pick(),pick(),now),t2=0;while((s.scene===c.scene||(gl&&getProg(s.scene)===null))&&t2++<8)s=makeClip(pick(),pick(),now);if(s.scene!==c.scene){s.giant=0;s.flip=s.mirror=false;c.sec=s;c.mixAmt=.35+Math.random()*.45;c.mixSc=1.2+Math.random()*2.2}}
+  return c}
 function startClip(now){const c=upcoming||plan(now);upcoming=null;c.t0=now;cur=c;lastScene=c.scene;clipN++;
-  if(scr==="dream"){mixedSet.add(c.a);mixedSet.add(c.b);seen.add(SCN[c.scene]);c.os.forEach(o=>seen.add(OBN[o]));if(c.weather)seen.add(WN[c.weather]);tune(c)}
+  if(scr==="dream"){mixedSet.add(c.a);mixedSet.add(c.b);seen.add(SCN[c.scene]);c.os.forEach(o=>seen.add(OBN[o]));if(c.weather)seen.add(WN[c.weather]);if(c.sec){seen.add(SCN[c.sec.scene]);c.sec.os.forEach(o=>seen.add(OBN[o]))}tune(c)}
   $("osdDate").innerHTML=`${TM(c.seed)}<small>${Y2(c.seed)}</small>`;
   setTimeout(()=>{upcoming=plan(performance.now());if(gl)getProg(upcoming.scene)},1500)}
 
@@ -631,14 +866,17 @@ function frame(now){requestAnimationFrame(frame);if(!gl||!post||!fbk)return;cons
   ema=ema*.9+Math.min(dt,300)*.1;if(now-lastAdj>2500&&ema>105&&budget>24000){budget*=.8;alloc();lastAdj=now}
   if(!cur)startClip(now);if(now>cur.t0+cur.dur)startClip(now);
   let pr=getProg(cur.scene);if(!pr){cur.scene=0;pr=getProg(0);if(!pr)return}
-  const T=(now-cur.t0)/1000+cur.off,tr=Math.min(1,(now-cur.t0)/TR),c=cur;
-  gl.bindFramebuffer(gl.FRAMEBUFFER,fS);gl.viewport(0,0,sw,sh);gl.useProgram(pr.p);
+  const tr=Math.min(1,(now-cur.t0)/TR);fN++;
+  const sec=cur.sec&&getProg(cur.sec.scene)?cur.sec:null;const useSec=sec&&fN%2===1;
+  const c=useSec?sec:cur,T=(now-cur.t0)/1000+c.off;if(useSec)pr=getProg(sec.scene);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,useSec?fS2:fS);gl.viewport(0,0,sw,sh);gl.useProgram(pr.p);
   gl.uniform2f(pr.U.R,sw,sh);gl.uniform1f(pr.U.T,T);gl.uniform4f(pr.U.P,c.hue,c.L,c.fog,c.speed);gl.uniform4f(pr.U.Q,c.flood,c.sd,0,0);
-  gl.uniform4f(pr.U.Ob,c.os[0]||0,c.os[1]||0,c.os[2]||0,0);gl.uniform4f(pr.U.W,c.weather,0,c.tint,c.tintS);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.uniform4f(pr.U.Ob,c.os[0]||0,c.os[1]||0,c.os[2]||0,c.giant||0);gl.uniform4f(pr.U.W,c.weather,0,c.tint,c.tintS);gl.drawArrays(gl.TRIANGLES,0,3);
   /* フィードバック：場面の切り替わりは長く溶け、ときどき急に「描き直される」 */
   if(Math.random()<.025)regen=3;let K=tr<1?.03+tr*tr*.2:.24;if(regen>0){K=.85;regen--}const shot=shotPending;if(shot)K=.95;
   const nf=fi^1;gl.bindFramebuffer(gl.FRAMEBUFFER,FB[nf]);gl.viewport(0,0,sw,sh);gl.useProgram(fbk.p);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tS);gl.uniform1i(fbk.U.S,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,FT[fi]);gl.uniform1i(fbk.U.F,1);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tS);gl.uniform1i(fbk.U.S,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,FT[fi]);gl.uniform1i(fbk.U.F,1);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tS2);gl.uniform1i(fbk.U.S2,2);
+  gl.uniform4f(fbk.U.FX,cur.flip?1:0,cur.mirror?1:0,sec?cur.mixAmt*Math.min(1,tr*1.5):0,cur.mixSc||2);
   gl.uniform2f(fbk.U.R,sw,sh);gl.uniform1f(fbk.U.T,(now/1000)%300);gl.uniform1f(fbk.U.K,K);gl.uniform1f(fbk.U.Z,.006+(tr<1?.01*Math.sin(Math.PI*tr):0));gl.uniform1f(fbk.U.RO,Math.sin(now/7000)*.004);
   gl.uniform1f(fbk.U.FL,.009+(tr<1?.025*Math.sin(Math.PI*tr):0));gl.uniform1f(fbk.U.SH,.2);gl.drawArrays(gl.TRIANGLES,0,3);fi=nf;
   if(scr==="dream"){if(now>nextOrb&&orbs.length<2&&got.length<NEED){orbs.push({x:.15+Math.random()*.7,y:.25+Math.random()*.5,b:now,life:6500+Math.random()*3500});nextOrb=now+3500+Math.random()*5000}orbs=orbs.filter(o=>now-o.b<o.life)}else orbs=[];
@@ -656,7 +894,7 @@ $("dots").innerHTML="<i></i>".repeat(NEED);
 addEventListener("pointerdown",e=>{if(scr!=="dream"||e.target.closest("button,#menubar,#startMenu"))return;const x=e.clientX/W,y=1-e.clientY/H;
   const o=orbs.find(o=>Math.hypot((o.x-x)*W/H,o.y-y)<.08);if(!o)return;orbs=orbs.filter(q=>q!==o);collect()});
 function collect(){shotPending=true}
-function saveShot(){let src="";try{const c=document.createElement("canvas"),k=480/cv.width;c.width=480;c.height=Math.round(cv.height*k);c.getContext("2d").drawImage(cv,0,0,c.width,c.height);src=c.toDataURL("image/jpeg",.86)}catch(e){}
+function saveShot(){let src="";try{const c=document.createElement("canvas"),k=Math.min(1080,cv.width)/cv.width;c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);c.getContext("2d").drawImage(cv,0,0,c.width,c.height);src=c.toDataURL("image/jpeg",.86)}catch(e){}
   got.push({src,name:`dream_${String(got.length+1).padStart(4,"0")}.jpg`});chime();
   const f=$("flash");f.style.transition="none";f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition="opacity 1.2s";f.style.opacity=0});
   [...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i<got.length));
@@ -678,13 +916,13 @@ $("iReadme").onclick=$("bReadme2").onclick=$("bReadme3").onclick=()=>openDlg("dR
 $("bStartMenu").onclick=e=>{e.stopPropagation();const m=$("startMenu");m.hidden=!m.hidden;$("bStartMenu").setAttribute("aria-expanded",String(!m.hidden))};
 document.addEventListener("click",e=>{if(!e.target.closest("#startMenu,#bStartMenu")){$("startMenu").hidden=true;$("bStartMenu").setAttribute("aria-expanded","false")}});
 $("startMenu").onclick=e=>{const a=e.target.closest("button")?.dataset.act;if(!a)return;$("startMenu").hidden=true;
-  if(a==="sleep"&&(scr==="title"||scr==="wake"))goInput();if(a==="readme")openDlg("dReadme");if(a==="layer"){updStatus();openDlg("dLayer")}if(a==="wake")wake();if(a==="sound")toggleSnd();if(a==="full")full()};
+  if(a==="sleep"&&(scr==="title"||scr==="wake"))goInput();if(a==="readme")openDlg("dReadme");if(a==="layer"){updStatus();openDlg("dLayer")}if(a==="wake")wake();if(a==="sound")toggleSnd();if(a==="full")full();if(a==="diary")openDiary("all")};
 function full(){try{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const e=d.documentElement;const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(r&&r.catch)r.catch(()=>tip("全画面表示","この画面では全画面にできませんでした。ページを新しいタブで開いてください。",4000))}}catch(e){tip("全画面表示","この画面では全画面にできませんでした。ページを新しいタブで開いてください。",4000)}}
 document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=full);
 const clk=()=>{const d=new Date();$("clock").textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};clk();setInterval(clk,15000);
 $("bSink").onclick=()=>sink($("ta").value.trim());$("bSilent").onclick=()=>sink("");
-async function sink(text){$("ta").value="";show("sleep");dimTo(.85);vol(.25);
-  const sd=$("shards");index.htmlsd.textContent="";[...(text||"……")].slice(0,24).forEach((c,i)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=(i*.13)+"s";sd.appendChild(s)});
+async function sink(text){const keepIt=$("keep").checked;$("ta").value="";$("keep").checked=false;show("sleep");dimTo(.85);vol(.25);
+  const sd=$("shards");sd.textContent="";[...(text||"……")].slice(0,24).forEach((c,i)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=(i*.13)+"s";sd.appendChild(s)});
   const pg=$("prog");pg.innerHTML="";const m=$("sleepMsg"),sub=$("sleepSub");
   const L=["言葉を読み込んでいます","意味を削除しています","素材だけを取り出しています","自己が世界を区切る働きを停止しています","夢の層に沈めています"];let li=0;m.textContent=L[0];
   const iv=setInterval(()=>{if(pg.children.length<40)pg.appendChild(document.createElement("i"));if(pg.children.length%8===0&&li<L.length-1)m.textContent=L[++li];sub.textContent=`残り時間: ${Math.max(1,10-Math.floor(pg.children.length/4))} 秒`},230);
@@ -692,6 +930,7 @@ async function sink(text){$("ta").value="";show("sleep");dimTo(.85);vol(.25);
   const [ai]=await Promise.all([aiP,new Promise(r=>setTimeout(r,9400))]);clearInterval(iv);
   const f=merge(kw,ai);const rec={v:vec(text),f};deposit(rec);mineQ=[{...rec,mine:true}];
   const parts=[f[0]>=0?SCN[f[0]]:"",...f.slice(5).filter(Boolean).map(o=>OBN[o]),WN[f[1]]].filter(Boolean);
+  if(keepIt&&text)addDiary(text,cat,parts);
   enter(parts)}
 function enter(parts){got=[];orbs=[];clipN=0;mixedSet=new Set();seen=new Set();[...$("dots").children].forEach(d=>d.classList.remove("on"));
   const now=performance.now();if(cur)cur.dur=0;nextOrb=now+3500;show("dream");dimTo(0);vol(.5);
@@ -701,12 +940,51 @@ function wake(){if(scr!=="dream")return;dimTo(.4);vol(.12);
   $("wMeta").textContent=`この夢には、${mixedSet.size} 人分の出所不明の素材が混ざっていました。夢の層には今、${total()} の素材が沈んでいます。`;
   const al=$("album");al.textContent="";
   if(!got.length){const p=document.createElement("div");p.className="empty";p.textContent="何も持ち帰れなかった。けれど、どこかで見た気がする。";al.appendChild(p)}
-  got.forEach(g=>{const f=document.createElement("figure"),im=document.createElement("img"),c=document.createElement("figcaption");if(g.src)im.src=g.src;im.alt="持ち帰った夢の一場面";c.textContent=g.name;f.append(im,c);al.appendChild(f)});
+  got.forEach(g=>{const f=document.createElement("figure"),im=document.createElement("img"),c=document.createElement("figcaption");if(g.src)im.src=g.src;im.alt="持ち帰った夢の一場面";c.textContent=g.name;f.append(im,c);if(g.src){f.tabIndex=0;f.onclick=()=>openShare(g);f.onkeydown=e=>{if(e.key==="Enter")openShare(g)}}al.appendChild(f)});
+  $("shareHint").hidden=!got.some(g=>g.src);lastGot=got.slice();
   const mx=$("mixed");mx.textContent="";const b=document.createElement("b");b.textContent="この夢に混ざっていたもの：";mx.append(b,document.createTextNode([...seen].join("、")||"（なにも）"));
   $("wCount").textContent=`${got.length} 項目`;$("wFree").textContent=`夢の層：${total()} の素材`;show("wake")}
+/* ── SNSシェア ── */
+let DLS=null;(async()=>{try{if(window.claude)DLS=await claude.use("downloads")}catch(e){}})();
+const SITE="https://weltgeist-lab.github.io/dreams-without-owner/",STXT="誰のものでもない夢を見た。 #DreamsWithoutOwner #集合夢生成装置";let lastGot=[];
+const dataBlob=src=>{const [h,b]=src.split(",");const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/:(.*?);/)||[])[1]||"image/jpeg"})};
+function openShare(g){$("shImg").src=g.src;$("shName").textContent=g.name;const B=$("shBtns");B.textContent="";$("shNote").textContent="";
+  const file=new File([dataBlob(g.src)],g.name,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){const s=document.createElement("button");s.className="def";s.textContent="画像をシェア（Instagram・LINE など）";
+    s.onclick=()=>navigator.share({files:[file],text:STXT+" "+SITE}).catch(e=>{if(e&&e.name!=="AbortError")$("shNote").textContent="この画面からは共有できませんでした。画像を保存してから投稿してください。"});B.appendChild(s)}
+  if(DLS){const dl=document.createElement("button");dl.textContent="画像を保存";dl.onclick=()=>DLS.save({filename:g.name,data:dataBlob(g.src)}).then(()=>$("shNote").textContent="保存しました。",e=>{if(e&&e.code!=="declined")$("shNote").textContent="保存できませんでした。画像を長押し（右クリック）して保存してください。"});B.appendChild(dl)}
+  else if(!window.claude){const dl=document.createElement("a");dl.href=g.src;dl.download=g.name;dl.textContent="画像を保存";dl.onclick=()=>setTimeout(()=>$("shNote").textContent="保存されない場合は、画像を長押し（右クリック）して保存してください。",800);B.appendChild(dl)}
+  const T=encodeURIComponent(STXT),U=encodeURIComponent(SITE),TU=encodeURIComponent(STXT+" "+SITE);
+  [["X",`https://twitter.com/intent/tweet?text=${T}&url=${U}`],["LINE",`https://line.me/R/share?text=${TU}`],["Facebook",`https://www.facebook.com/sharer/sharer.php?u=${U}`],["Threads",`https://www.threads.net/intent/post?text=${TU}`],["Bluesky",`https://bsky.app/intent/compose?text=${TU}`]]
+    .forEach(([n,h])=>{const a=document.createElement("a");a.href=h;a.target="_blank";a.rel="noopener noreferrer";a.textContent=n;B.appendChild(a)});
+  const cp=document.createElement("button");cp.textContent="リンクをコピー";cp.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(SITE):Promise.reject()).then(()=>cp.textContent="コピーしました",()=>{$("shNote").textContent=SITE})};B.appendChild(cp);
+  if(!$("shNote").textContent)$("shNote").textContent="X・Facebook などには画像が自動で添付されません。先に画像を保存して、投稿画面で添付してください。";
+  openDlg("dShare")}
+/* ── メニューバー ── */
+const MENUS={
+  file:()=>[["新しい夢を沈める…","sleep",scr==="title"||scr==="wake"],["夢日記をひらく","diary",1],["自分の夢日記","diaryMine",1],0,["持ち帰った画像をシェア","share",lastGot.some(g=>g.src)],["画面を閉じる","close",scr==="input"||scr==="wake"]],
+  edit:()=>[["入力を消去","clear",scr==="input"],["「夢日記に残す」を切り替え","keep",scr==="input"],0,["自分の夢日記を編集…","diaryMine",1]],
+  dream:()=>[["眠りにつく","sleep",scr==="title"||scr==="wake"],["次の夢へ","next",scr==="dream"],["この瞬間を保存","shot",scr==="dream"&&got.length<NEED],["目覚める","wake",scr==="dream"],0,["夢の層について","layer",1],["音のオン／オフ","sound",1]],
+  help:()=>[["README","readme",1],["遊び方","howto",1],0,["全画面表示","full",1]]};
+function closePop(){$("menuPop").hidden=true;document.querySelectorAll(".mm").forEach(b=>b.setAttribute("aria-expanded","false"))}
+document.querySelectorAll(".mm").forEach(b=>{b.onclick=e=>{e.stopPropagation();const P=$("menuPop");const was=!P.hidden&&b.getAttribute("aria-expanded")==="true";closePop();$("startMenu").hidden=true;if(was)return;
+  P.textContent="";MENUS[b.dataset.m]().forEach(it=>{if(!it){P.appendChild(document.createElement("hr"));return}const x=document.createElement("button");x.textContent=it[0];x.dataset.act=it[1];x.disabled=!it[2];P.appendChild(x)});
+  const r=b.getBoundingClientRect();P.style.left=Math.max(0,Math.min(r.left,innerWidth-240))+"px";P.hidden=false;b.setAttribute("aria-expanded","true")};
+  b.onmouseenter=()=>{if(!$("menuPop").hidden&&b.getAttribute("aria-expanded")!=="true")b.click()}});
+document.addEventListener("click",e=>{if(!e.target.closest("#menuPop,.mm"))closePop()});
+function doAct(a){closePop();$("startMenu").hidden=true;
+  if(a==="sleep"&&(scr==="title"||scr==="wake"))goInput();else if(a==="diary")openDiary("all");else if(a==="diaryMine")openDiary("mine");
+  else if(a==="share"){const g=lastGot.find(g=>g.src);if(g)openShare(g)}else if(a==="close"){dimTo(.25);show("title")}
+  else if(a==="clear"){$("ta").value="";$("ta").focus()}else if(a==="keep"){$("keep").checked=!$("keep").checked}
+  else if(a==="next"){if(cur)cur.dur=0}else if(a==="shot")collect();else if(a==="wake")wake();
+  else if(a==="layer"){updStatus();openDlg("dLayer")}else if(a==="sound")toggleSnd();else if(a==="readme")openDlg("dReadme");
+  else if(a==="howto"){openDlg("dReadme");setTimeout(()=>{const h=[...$("dReadme").querySelectorAll("h3")].find(x=>x.textContent==="遊び方");if(h)h.scrollIntoView({block:"start"})},50)}
+  else if(a==="full")full()}
+$("menuPop").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)doAct(b.dataset.act)};
+$("bDiary2").onclick=()=>openDiary("all");$("dyAll").onclick=()=>openDiary("all");$("dyMine").onclick=()=>openDiary("mine");
 $("bWake").onclick=wake;$("bWClose").onclick=()=>{dimTo(.25);show("title")};$("bAgain").onclick=goInput;
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(scr==="dream")wake();document.querySelectorAll(".dlg").forEach(d=>d.hidden=true);$("startMenu").hidden=true}});
-window.__dwo={SC,getProg,keywords,force:(i,os,w)=>{if(cur){upcoming=Object.assign(plan(performance.now()),{scene:i},os?{os}:{},w!==undefined?{weather:w}:{});cur.dur=0}}};
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(scr==="dream")wake();document.querySelectorAll(".dlg").forEach(d=>d.hidden=true);$("startMenu").hidden=true;closePop()}});
+window.__dwo={SC,getProg,keywords,force:(i,os,w,s2)=>{if(cur){const u=Object.assign(plan(performance.now()),{scene:i},os?{os}:{},w!==undefined?{weather:w}:{});if(s2===null)u.sec=null;else if(s2!==undefined&&u.sec)u.sec.scene=s2;upcoming=u;cur.dur=0}}};
 }
 </script>
 </body>
