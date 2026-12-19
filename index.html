@@ -134,6 +134,7 @@ textarea:focus{outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:32px;padding:3px 12px;font-size:13px;border-radius:12px}
 .chips button[aria-pressed=true]{background:linear-gradient(#3fb4dc,var(--bd));color:#fff;border-color:#0d5f7c}
 .note{font-size:13px;color:#4f5862;margin:0}
+.photoRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.photoRow .btn{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #333;background:linear-gradient(#fff,#dcdcdc);box-shadow:inset 1px 1px #fff;cursor:pointer;font-size:14px;white-space:nowrap}.photoRow .small{flex:1;min-width:180px}
 .keep{display:flex;gap:9px;align-items:flex-start;font-size:14px;cursor:pointer;padding:6px 8px;border:1px dashed #9aa;background:rgba(255,255,255,.45)}
 .keep input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--bd)}
 .keep small{display:block;font-size:12px;color:#5a6470;margin-top:2px}
@@ -145,7 +146,8 @@ textarea:focus{outline:none}
       <div class="in"><textarea id="ta" maxlength="400" placeholder="昨夜の夢、誰かの話、好きな言葉、言えなかった不安……"></textarea></div>
       <div class="chips" id="chips"></div>
       <label class="keep"><input type="checkbox" id="keep"><span>この文章を「夢日記」に残す<small>名前なしで、ほかの人も読める一覧に載ります。人の名前や地名は「Ａさん」「〇〇駅」のような記号に置き換えます（同じ名前は同じ記号）。あとから自分で消せます。</small></span></label>
-      <p class="note" id="inNote">AIが文章を読み、場所・物・天気・色といった夢の素材だけを取り出します。チェックを入れない限り、文章そのものはどこにも保存されません。</p>
+      <div class="photoRow"><label class="btn"><input type="file" id="photoIn" accept="image/*" multiple hidden>写真を夢に混ぜる</label><span class="small" id="photoInfo">自分の写真を選ぶと、その色や形が夢に溶けて混ざります。写真はこの端末の中だけで使い、送信も保存もしません。</span></div>
+      <p class="note" id="inNote">AIが文章を読み、場所・物・天気・色といった夢の素材だけを取り出します。チェックを入れない限り、文章そのものはどこにも保存されません。人の名前・地名・電話番号などを書いても、夢日記に残すときは基本的に伏せ字（「Ａさん」「〇〇駅」など）に置き換わります。</p>
       <div class="row"><button id="bSilent">沈黙のまま眠る</button><button id="bSink" class="def">沈める</button></div>
     </div>
     <div class="sbar"><span id="status">夢の層を探しています…</span><span id="aiStat">AI: 確認中</span></div>
@@ -215,7 +217,8 @@ textarea:focus{outline:none}
     <div class="tools"><button id="bAgain" class="def">もう一度眠る</button><button id="bDiary2">夢日記</button><button id="bReadme3">README</button></div>
     <div class="pane in">
       <div class="small" id="wMeta"></div>
-      <div class="small" id="shareHint" hidden>画像をタップすると、保存・SNSでシェアできます。</div>
+      <div class="shareBar" id="shareBar" hidden></div>
+      <div class="small" id="shareHint" hidden>1枚ずつ保存・シェアしたいときは、画像をタップしてください。</div>
       <div id="album"></div>
       <div class="mixed" id="mixed"></div>
       <div class="msg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff" d="M4 2h8v1h1v1h1v8h-1v1h-1v1H4v-1H3v-1H2V4h1V3h1z"/><path fill="#000" d="M4 1h8v1H4zM4 14h8v1H4zM1 4h1v8H1zM14 4h1v8h-1zM2 3h1v1H2zM13 3h1v1h-1zM2 12h1v1H2zM13 12h1v1h-1zM3 2h1v1H3zM12 2h1v1h-1zM3 13h1v1H3zM12 13h1v1h-1z"/><path fill="#1a9bc7" d="M6 4h4v1H6zM10 5h1v2h-1zM8 7h2v1H8zM7 8h1v2H7zM7 11h1v1H7z"/></svg>
@@ -231,6 +234,12 @@ textarea:focus{outline:none}
 .dlg .pane{font-size:15px;line-height:1.8}
 .dlg .pane h3{font-weight:400;font-size:16px;margin:4px 0 0;color:#2b6f8c}
 .dlg .pane p{margin:0}
+.shareBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 8px;padding:8px;border:1px solid #9ab;background:rgba(255,255,255,.55)}
+.shareBar[hidden]{display:none}
+.shareBar b{font-size:13px;margin-right:4px}
+.shareBar a,.shareBar button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;font-size:13px;border:1px solid #333;background:linear-gradient(#fff,#dcdcdc);box-shadow:inset 1px 1px #fff;color:#111;text-decoration:none;white-space:nowrap;cursor:pointer}
+.shareBar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.shareBar .main{background:linear-gradient(#3fb4dc,var(--bd));color:#fff}
 .shr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .shr a,.shr button{white-space:nowrap;padding:0 8px;display:flex;align-items:center;justify-content:center;min-height:38px;font-size:14px;text-decoration:none;color:inherit}
 .shr a{border:1px solid #333;background:linear-gradient(#fff,#dcdcdc);box-shadow:inset 1px 1px #fff}
@@ -253,7 +262,7 @@ textarea:focus{outline:none}
       <h3>思考実験の仮定</h3>
       <p>仮に、夢が個人の記憶や経験の内部だけで完結する現象ではなく、個人を超えた層に由来するイメージが、一時的に個人の意識に現れる出来事だとしたら、夢はどのように見えるだろうか。</p>
       <h3>遊び方</h3>
-      <p>1. 夢、記憶、聞いた話、好きな言葉、不安など、何でも入力して「沈める」。<br>2. 文章は意味を失い、場所・物・天気・色といった素材だけが夢の層に沈む。<br>3. 夢の中では、さまざまな人の素材が混ざった映像が流れる。光る気配に触れると、その瞬間が一枚残る。<br>4. 5枚集めるか「目覚める」を押すと目が覚める。持ち帰った画像はタップすると保存・SNSでシェアできる。<br>5. 「夢日記に残す」にチェックを入れた文章だけが、名前なしで夢日記の一覧に載る。人名や地名は記号に置き換えられる。上のメニュー「ファイル」から読める。</p>
+      <p>1. 夢、記憶、聞いた話、好きな言葉、不安など、何でも入力して「沈める」。<br>2. 文章は意味を失い、場所・物・天気・色といった素材だけが夢の層に沈む。<br>3. 夢の中では、さまざまな人の素材が混ざった映像が流れる。光る気配に触れると、その瞬間が一枚残る。<br>4. 5枚集めるか「目覚める」を押すと目が覚める。持ち帰った画像はタップすると保存・SNSでシェアできる。<br>5. 「夢日記に残す」にチェックを入れた文章だけが、名前なしで夢日記の一覧に載る。人名・地名・電話番号などの個人情報は、基本的に伏せ字（記号）に置き換えられる。<br>6. 夢には、季節・曜日・時間帯に合わせた「誰かのありふれた日常」も混ざる（実在の人の投稿は使わない）。「写真を夢に混ぜる」で選んだ写真は、この端末の中だけで夢に溶かされ、送信も保存もされない。上のメニュー「ファイル」から読める。</p>
       <h3>暫定的結語</h3>
       <p>本作が生成し続けるのは、誰のものでもない、意味はわからない、しかし懐かしい、そんな所有者を失った夢である。</p>
     </div>
@@ -424,7 +433,41 @@ function renderDiary(){const L=$("dyList");L.textContent="";
     if(e.m&&e.m.length){const m=document.createElement("div");m.className="m";m.textContent="夢の層に沈んだ素材："+e.m.join("・");it.appendChild(m)}
     L.appendChild(it)})}
 function openDiary(mode){if(mode)dyMode=mode;$("dyAll").setAttribute("aria-pressed",String(dyMode==="all"));$("dyMine").setAttribute("aria-pressed",String(dyMode==="mine"));renderDiary();openDlg("dDiary")}
-function poolNow(){const others=shared.filter(e=>!e.own);return[...SEEDS,...(sharedOK?others:local)]}
+
+/* ── 誰かの日常：季節・曜日・時間帯から（実在の投稿は使わない） ── */
+const LIFEM=[["初詣の帰りに屋台の灯りが続いていた","こたつでみかんを食べながらテレビを見ていた","年賀状の束を郵便受けから取り出した","雪の積もった公園で誰かが雪だるまを作っていた"],
+["机の上にバレンタインの包み紙があった","朝の駅で白い息を吐きながら電車を待っていた","試験の日、教室の時計の音だけが聞こえた","窓の外で雪が静かに降っていた"],
+["卒業式のあと誰もいない教室に花が残っていた","引っ越しの段ボールが廊下に積まれていた","冷たい風の中で梅の花が咲いていた","春休みの午後、団地の階段に日が差していた"],
+["桜並木の下を新しい制服の子が歩いていた","入学式の体育館に椅子が並んでいた","花見のあとの公園にシートが残っていた","新しい部屋の窓から知らない町が見えた"],
+["連休の道路がどこまでも渋滞していた","鯉のぼりが団地の上で泳いでいた","新緑の公園でブランコが揺れていた","夕方のスーパーで特売のチラシを見ていた"],
+["梅雨の傘が玄関にたくさん並んでいた","雨の日のバス停で誰かを待っていた","紫陽花が濡れた道に沿って咲いていた","窓ガラスを雨粒がずっと流れていた"],
+["夏休みの初日にプールの塩素の匂いがした","夕立のあと道路から湯気が立っていた","花火大会の帰り道、人の流れに乗っていた","扇風機の前で昼寝をしていた"],
+["お盆に祖父母の家の縁側でスイカを食べた","蝉の声が団地の壁に反響していた","海の家の更衣室のタイルが濡れていた","夜の自販機に虫が集まっていた"],
+["夏の終わりの誰もいない市民プール","放課後の教室にまだ暑さが残っていた","台風の夜、窓がずっと鳴っていた","夕焼けの帰り道でとんぼが飛んでいた"],
+["運動会のあとの校庭に白線が残っていた","金木犀の匂いのする帰り道","ハロウィンの飾りが商店街に並んでいた","秋の夕方、電車の窓から田んぼが見えた"],
+["銀杏並木の下が黄色く染まっていた","早く暗くなる夕方の駅のホーム","落ち葉の積もった公園のベンチ","コンビニの肉まんの湯気"],
+["駅前のイルミネーションの下を人が歩いていた","ケーキの箱を持って夜道を帰った","年末の大掃除で古いアルバムが出てきた","大晦日の夜、テレビの前でみんなが眠っていた"]];
+const LIFET=[[0,5,["深夜のコンビニの明かりだけが道を照らしていた","眠れない夜にスマホの光で天井が青かった","終電のあとの駅前に誰もいなかった"]],[5,9,["朝の満員電車で窓の外を見ていた","登校中の子どもたちが横断歩道を渡っていた","朝のゴミ出しの時間に鳥が鳴いていた"]],[9,16,["昼休みの教室で誰かが机に伏せていた","平日昼間のスーパーに音楽だけが流れていた","午後の日差しが廊下の床に伸びていた"]],[16,20,["夕方の住宅街に夕飯の匂いがしていた","部活帰りの自転車が並んで走っていた","帰り道の空がピンク色になっていた"]],[20,24,["夜の居間でテレビだけがついていた","お風呂上がりにベランダで夜風に当たった","マンションの窓にひとつずつ灯りがついていた"]]];
+let LIFE=[],lifeAsked=false;
+function addLife(s){if(typeof s!=="string"||!s.trim())return;s=s.slice(0,80);LIFE.push({v:vec(s),f:keywords(s),life:1});LIFE=LIFE.slice(-40)}
+(()=>{const d=new Date(),h=d.getHours(),t=LIFET.find(x=>h>=x[0]&&h<x[1]);[...LIFEM[d.getMonth()],...(t?t[2]:[])].forEach(addLife)})();
+async function aiLife(){if(!SAMPLE)return;const d=new Date(),wd="日月火水木金土"[d.getDay()];
+  const prompt=`今は${d.getMonth()+1}月${d.getDate()}日（${wd}曜日）の${d.getHours()}時ごろです。この季節・曜日・時間帯に、日本のどこかで誰かが過ごしていそうな「ありふれた日常のひとコマ」を、短い一文で8つ作ってください。この時期の行事や、季節によく話題になることも混ぜてください。実在の人物・店名・地名・ニュースは使わないでください。JSONだけを返してください: {"items":["…","…"]}`;
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
+  try{const v=await SAMPLE.json(prompt,{modelTier:"quick",signal:ac.signal});clearTimeout(to);if(v&&Array.isArray(v.items))v.items.slice(0,10).forEach(addLife)}catch(e){clearTimeout(to)}}
+function situ(){const d=new Date(),h=d.getHours(),m=d.getMonth()+1,we=d.getDay()%6===0;let sc,L;
+  if(h<5){sc=[12,14,0,11,5];L=-.9}else if(h<9){sc=we?[3,4,13]:[7,6,20];L=.2}else if(h<16){sc=we?[21,15,19,4,8,18]:[6,18,8,20,15];L=.8}else if(h<20){sc=[17,7,13,6,15];L=-.05}else{sc=[14,12,17,5,7];L=-.75}
+  if(m>=7&&m<=8&&h>=9&&h<18)sc=sc.concat([21,20,1]);
+  return{sc,L,w:(m===12||m<=2)?2:(m===6?1:-1)}}
+/* ── 自分の写真（この端末の中だけ） ── */
+const PH=[];
+function addPhoto(cv){if(!gl)return;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  PH.push(t);if(PH.length>3)gl.deleteTexture(PH.shift());$("photoInfo").textContent=`${PH.length}枚の写真を夢に混ぜます。写真はこの端末の中だけで使い、送信も保存もしません。`}
+function loadPhotos(files){[...files].filter(f=>/^image\//.test(f.type)).slice(0,3).forEach(f=>{const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const c=document.createElement("canvas"),s=512;c.width=c.height=s;const x=c.getContext("2d"),k=Math.max(s/im.width,s/im.height);x.drawImage(im,(s-im.width*k)/2,(s-im.height*k)/2,im.width*k,im.height*k);URL.revokeObjectURL(url);addPhoto(c)};
+  im.onerror=()=>URL.revokeObjectURL(url);im.src=url})}
+function poolNow(){const others=shared.filter(e=>!e.own);return[...SEEDS,...LIFE,...(sharedOK?others:local)]}
 
 /* ───────── 3D夢景（レイマーチング） ───────── */
 const HEAD=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -1129,10 +1172,12 @@ function plan(now){let a=pick(),b=pick(),tries=0;
   let c=makeClip(a,b,now);while((c.scene===lastScene||(gl&&getProg(c.scene)===null))&&tries++<8){a=pick();c=makeClip(a,b,now)}
   c.a=a;c.b=b;
   if(rec.sc.includes(c.scene)&&Math.random()<.75){let s,t=0;do s=Math.random()<.6?12+Math.floor(Math.random()*(NS-12)):Math.floor(Math.random()*NS);while((rec.sc.includes(s)||(gl&&getProg(s)===null))&&t++<12);c.scene=s}
+  if(Math.random()<.3){const s=situ(),sc=s.sc[Math.random()*s.sc.length|0];if(!(gl&&getProg(sc)===null)){c.scene=sc;c.L=s.L;if(s.w>0&&Math.random()<.5)c.weather=s.w}}
   c.clear=Math.random()<(c.scene>=12?.65:.4)?.7+Math.random()*.3:0;
   rec.sc.push(c.scene);if(rec.sc.length>4)rec.sc.shift();
   if(Math.random()<.3){const o=1+Math.floor(Math.random()*40);if(!c.os.includes(o))c.os=[...c.os,o].slice(-3)}
   if(Math.random()<.55){let s=makeClip(pick(),pick(),now),t2=0;while((s.scene===c.scene||(gl&&getProg(s.scene)===null))&&t2++<8)s=makeClip(pick(),pick(),now);if(s.scene!==c.scene){s.giant=0;s.flip=s.mirror=false;c.sec=s;c.mixAmt=.35+Math.random()*.45;c.mixSc=1.2+Math.random()*2.2}}
+  if(PH.length&&Math.random()<.4){c.photo=Math.random()*PH.length|0;c.sec=null;c.mixAmt=.4+Math.random()*.4;c.mixSc=1.+Math.random()*2.5}
   return c}
 function startClip(now){const c=upcoming||plan(now);upcoming=null;c.t0=now;cur=c;lastScene=c.scene;clipN++;
   if(scr==="dream"){mixedSet.add(c.a);mixedSet.add(c.b);seen.add(SCN[c.scene]);c.os.forEach(o=>seen.add(OBN[o]));if(c.weather)seen.add(WN[c.weather]);if(c.sec){seen.add(SCN[c.sec.scene]);c.sec.os.forEach(o=>seen.add(OBN[o]))}tune(c)}
@@ -1172,8 +1217,8 @@ function frame(now){requestAnimationFrame(frame);if(!gl||!post||!fbk)return;cons
   /* フィードバック：場面の切り替わりは長く溶け、ときどき急に「描き直される」 */
   if(Math.random()<.025)regen=3;let K=tr<1?.03+tr*tr*.2:.24;if(regen>0){K=.85;regen--}const shot=shotPending;if(shot)K=.95;
   const nf=fi^1;gl.bindFramebuffer(gl.FRAMEBUFFER,FB[nf]);gl.viewport(0,0,sw,sh);gl.useProgram(fbk.p);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tS);gl.uniform1i(fbk.U.S,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,FT[fi]);gl.uniform1i(fbk.U.F,1);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tS2);gl.uniform1i(fbk.U.S2,2);
-  gl.uniform4f(fbk.U.FM,cur.mot||0,(cur.motA||0)*Math.min(1,tr*2),cur.clear||0,0);gl.uniform4f(fbk.U.FX,cur.flip?1:0,cur.mirror?1:0,sec?cur.mixAmt*Math.min(1,tr*1.5):0,cur.mixSc||2);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tS);gl.uniform1i(fbk.U.S,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,FT[fi]);gl.uniform1i(fbk.U.F,1);const ph=cur.photo!=null&&PH[cur.photo]?PH[cur.photo]:null;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,ph||tS2);gl.uniform1i(fbk.U.S2,2);
+  gl.uniform4f(fbk.U.FM,cur.mot||0,(cur.motA||0)*Math.min(1,tr*2),cur.clear||0,0);gl.uniform4f(fbk.U.FX,cur.flip?1:0,cur.mirror?1:0,(sec||ph)?cur.mixAmt*Math.min(1,tr*1.5):0,cur.mixSc||2);
   gl.uniform2f(fbk.U.R,sw,sh);gl.uniform1f(fbk.U.T,(now/1000)%300);gl.uniform1f(fbk.U.K,K);gl.uniform1f(fbk.U.Z,.006+(tr<1?.01*Math.sin(Math.PI*tr):0));gl.uniform1f(fbk.U.RO,Math.sin(now/7000)*.004);
   gl.uniform1f(fbk.U.FL,.009+(tr<1?.025*Math.sin(Math.PI*tr):0));gl.uniform1f(fbk.U.SH,.2);gl.drawArrays(gl.TRIANGLES,0,3);fi=nf;
   if(scr==="dream"){if(now>nextOrb&&orbs.length<2&&got.length<NEED){orbs.push({x:.15+Math.random()*.7,y:.25+Math.random()*.5,b:now,life:6500+Math.random()*3500});nextOrb=now+3500+Math.random()*5000}orbs=orbs.filter(o=>now-o.b<o.life)}else orbs=[];
@@ -1230,7 +1275,7 @@ async function sink(text){const keepIt=$("keep").checked;$("ta").value="";$("kee
   const parts=[f[0]>=0?SCN[f[0]]:"",...f.slice(5).filter(Boolean).map(o=>OBN[o]),WN[f[1]]].filter(Boolean);
   if(keepIt&&masked)addDiary(masked,cat,parts);
   enter(parts)}
-function enter(parts){got=[];orbs=[];clipN=0;mixedSet=new Set();seen=new Set();[...$("dots").children].forEach(d=>d.classList.remove("on"));
+function enter(parts){if(!lifeAsked){lifeAsked=true;aiLife()}got=[];orbs=[];clipN=0;mixedSet=new Set();seen=new Set();[...$("dots").children].forEach(d=>d.classList.remove("on"));
   const now=performance.now();if(cur)cur.dur=0;nextOrb=now+3500;show("dream");dimTo(0);vol(.5);
   setTimeout(()=>tip("夢",parts.length?`あなたの言葉から取り出された素材（${parts.join("・")}）は、いつか誰かの夢に混ざります。`:"あなたの沈黙は、いつか誰かの夢に混ざります。",5200),1500);
   setTimeout(()=>tip("ヒント","光る気配に触れると、その夢が一枚保存されます。",4500),7500)}
@@ -1239,13 +1284,24 @@ function wake(){if(scr!=="dream")return;dimTo(.4);vol(.12);
   const al=$("album");al.textContent="";
   if(!got.length){const p=document.createElement("div");p.className="empty";p.textContent="何も持ち帰れなかった。けれど、どこかで見た気がする。";al.appendChild(p)}
   got.forEach(g=>{const f=document.createElement("figure"),im=document.createElement("img"),c=document.createElement("figcaption");if(g.src)im.src=g.src;im.alt="持ち帰った夢の一場面";c.textContent=g.name;f.append(im,c);if(g.src){f.tabIndex=0;f.onclick=()=>openShare(g);f.onkeydown=e=>{if(e.key==="Enter")openShare(g)}}al.appendChild(f)});
-  $("shareHint").hidden=!got.some(g=>g.src);lastGot=got.slice();
+  $("shareHint").hidden=!got.some(g=>g.src);lastGot=got.slice();renderShareBar();
   const mx=$("mixed");mx.textContent="";const b=document.createElement("b");b.textContent="この夢に混ざっていたもの：";mx.append(b,document.createTextNode([...seen].join("、")||"（なにも）"));
   $("wCount").textContent=`${got.length} 項目`;$("wFree").textContent=`夢の層：${total()} の素材`;show("wake")}
 /* ── SNSシェア ── */
 let DLS=null;(async()=>{try{if(window.claude)DLS=await claude.use("downloads")}catch(e){}})();
 const SITE="https://weltgeist-lab.github.io/dreams-without-owner/",STXT="誰のものでもない夢を見た。 #DreamsWithoutOwner #集合夢生成装置";let lastGot=[];
 const dataBlob=src=>{const [h,b]=src.split(",");const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/:(.*?);/)||[])[1]||"image/jpeg"})};
+const SNS=[["X","#111",(T,U,TU)=>`https://twitter.com/intent/tweet?text=${T}&url=${U}`],["LINE","#06C755",(T,U,TU)=>`https://line.me/R/share?text=${TU}`],["Facebook","#1877F2",(T,U,TU)=>`https://www.facebook.com/sharer/sharer.php?u=${U}`],["Threads","#444",(T,U,TU)=>`https://www.threads.net/intent/post?text=${TU}`],["Bluesky","#1185FE",(T,U,TU)=>`https://bsky.app/intent/compose?text=${TU}`]];
+function renderShareBar(){const B=$("shareBar");B.textContent="";const imgs=lastGot.filter(g=>g.src);B.hidden=!imgs.length;if(!imgs.length)return;
+  const lb=document.createElement("b");lb.textContent="SNSでシェア：";B.appendChild(lb);
+  let files=null;try{files=imgs.map(g=>new File([dataBlob(g.src)],g.name,{type:"image/jpeg"}));if(!(navigator.canShare&&navigator.canShare({files})))files=null}catch(e){files=null}
+  const btn=(t,col,fn,cls)=>{const b=document.createElement("button");if(cls)b.className=cls;if(col){const i=document.createElement("i");i.style.background=col;b.appendChild(i)}b.appendChild(document.createTextNode(t));b.onclick=fn;B.appendChild(b);return b};
+  if(files)btn("画像つきでシェア",null,()=>navigator.share({files,text:STXT+" "+SITE}).catch(()=>{}),"main");
+  const T=encodeURIComponent(STXT),U=encodeURIComponent(SITE),TU=encodeURIComponent(STXT+" "+SITE);
+  SNS.forEach(([n,col,f])=>{const a=document.createElement("a");a.href=f(T,U,TU);a.target="_blank";a.rel="noopener noreferrer";const i=document.createElement("i");i.style.background=col;a.append(i,document.createTextNode(n));B.appendChild(a)});
+  btn("Instagram","linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)",()=>{if(files)navigator.share({files}).catch(()=>{});else{openShare(imgs[0]);$("shNote").textContent="Instagramには、画像を保存してからアプリで投稿してください。"}});
+  const cp=btn("リンクをコピー",null,()=>{(navigator.clipboard?navigator.clipboard.writeText(SITE):Promise.reject()).then(()=>cp.lastChild.textContent="コピーしました",()=>{cp.lastChild.textContent=SITE})});
+  if(!files){const s=document.createElement("span");s.className="small";s.textContent="※ X・Facebookなどには画像が自動で付きません。画像をタップして保存し、投稿画面で添付してください。";s.style.flexBasis="100%";B.appendChild(s)}}
 function openShare(g){$("shImg").src=g.src;$("shName").textContent=g.name;const B=$("shBtns");B.textContent="";$("shNote").textContent="";
   const file=new File([dataBlob(g.src)],g.name,{type:"image/jpeg"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){const s=document.createElement("button");s.className="def";s.textContent="画像をシェア（Instagram・LINE など）";
@@ -1260,7 +1316,7 @@ function openShare(g){$("shImg").src=g.src;$("shName").textContent=g.name;const 
   openDlg("dShare")}
 /* ── メニューバー ── */
 const MENUS={
-  file:()=>[["新しい夢を沈める…","sleep",scr==="title"||scr==="wake"],["夢日記をひらく","diary",1],["自分の夢日記","diaryMine",1],0,["持ち帰った画像をシェア","share",lastGot.some(g=>g.src)],["画面を閉じる","close",scr==="input"||scr==="wake"]],
+  file:()=>[["新しい夢を沈める…","sleep",scr==="title"||scr==="wake"],["夢日記をひらく","diary",1],["自分の夢日記","diaryMine",1],0,["持ち帰った画像をシェア","share",lastGot.some(g=>g.src)],["写真を夢に混ぜる…","photo",1],["画面を閉じる","close",scr==="input"||scr==="wake"]],
   edit:()=>[["入力を消去","clear",scr==="input"],["「夢日記に残す」を切り替え","keep",scr==="input"],0,["自分の夢日記を編集…","diaryMine",1]],
   dream:()=>[["眠りにつく","sleep",scr==="title"||scr==="wake"],["次の夢へ","next",scr==="dream"],["この瞬間を保存","shot",scr==="dream"&&got.length<NEED],["目覚める","wake",scr==="dream"],0,["夢の層について","layer",1],["音のオン／オフ","sound",1]],
   help:()=>[["README","readme",1],["遊び方","howto",1],0,["全画面表示","full",1]]};
@@ -1277,8 +1333,9 @@ function doAct(a){closePop();$("startMenu").hidden=true;
   else if(a==="next"){if(cur)cur.dur=0}else if(a==="shot")collect();else if(a==="wake")wake();
   else if(a==="layer"){updStatus();openDlg("dLayer")}else if(a==="sound")toggleSnd();else if(a==="readme")openDlg("dReadme");
   else if(a==="howto"){openDlg("dReadme");setTimeout(()=>{const h=[...$("dReadme").querySelectorAll("h3")].find(x=>x.textContent==="遊び方");if(h)h.scrollIntoView({block:"start"})},50)}
-  else if(a==="full")full()}
+  else if(a==="photo")$("photoIn").click();else if(a==="full")full()}
 $("menuPop").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)doAct(b.dataset.act)};
+$("photoIn").onchange=e=>{loadPhotos(e.target.files);e.target.value=""};
 $("bDiary2").onclick=()=>openDiary("all");$("dyAll").onclick=()=>openDiary("all");$("dyMine").onclick=()=>openDiary("mine");
 $("bWake").onclick=wake;$("bWClose").onclick=()=>{dimTo(.25);show("title")};$("bAgain").onclick=goInput;
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(scr==="dream")wake();document.querySelectorAll(".dlg").forEach(d=>d.hidden=true);$("startMenu").hidden=true;closePop()}});
