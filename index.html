@@ -298,8 +298,8 @@ textarea:focus{outline:none}
 {
 const $=id=>document.getElementById(id);
 /* ───────── 言葉 → 夢の素材 ───────── */
-const SCN=["黄色い部屋の連なり","屋内プール","終わりのない階段","光の差す部屋","草原","夜の海","夕方の教室","夜の駅のホーム","吹き抜けのショッピングモール","雲の上","落ちていく吹き抜け","扉の続く廊下","窓の外が別の世界の寝室","真っ暗な空の下の丘","どこまでも続く居間","ピンクの壁と空へ続く道","霧の駐車場のドア","夜の住宅街","誰もいないスーパー","雲の床の部屋","日差しの外廊下","庭のプールと滑り台"];
-const OBN=["","人影","犬","猫","傘","椅子","木","扉","時計","風船","魚","テレビ","ベッド","花","街灯","輪","自販機","ぬいぐるみ","机","公衆電話","ブランコ","観覧車","目","羽","シャボン玉","電車","ピアノ","もう一人の自分","大きな月","クラゲ","マネキン","キリン","首の長い人","笑う月","雲のかたまり","空を泳ぐフグ","大きな赤ちゃん人形","三角コーン","空に浮かぶ家","空に浮かぶ窓","鳥居"];
+const SCN=["黄色い部屋の連なり","屋内プール","終わりのない階段","光の差す部屋","草原","夜の海","夕方の教室","夜の駅のホーム","吹き抜けのショッピングモール","雲の上","落ちていく吹き抜け","扉の続く廊下","窓の外が別の世界の寝室","真っ暗な空の下の丘","どこまでも続く居間","ピンクの壁と空へ続く道","霧の駐車場のドア","夜の住宅街","誰もいないスーパー","雲の床の部屋","日差しの外廊下","庭のプールと滑り台","夕暮れの公園の遊具","チェック柄の床のトイレ"];
+const OBN=["","人影","犬","猫","傘","椅子","木","扉","時計","風船","魚","テレビ","ベッド","花","街灯","輪","自販機","ぬいぐるみ","机","公衆電話","ブランコ","観覧車","目","羽","シャボン玉","電車","ピアノ","もう一人の自分","大きな月","クラゲ","マネキン","キリン","首の長い人","笑う月","雲のかたまり","空を泳ぐフグ","大きな赤ちゃん人形","三角コーン","空に浮かぶ家","空に浮かぶ窓","鳥居","キノコ","ボール","虹"];
 const WN=["","雨","雪","霧"];
 const KS=[["廊下","迷路","オフィス","病院","地下","蛍光灯","バックルーム","建物","会社","施設","迷"],
   ["プール","水泳","泳","浴場","風呂","タイル","水の中","水中","溺"],
@@ -322,9 +322,11 @@ const KS=[["廊下","迷路","オフィス","病院","地下","蛍光灯","バ�
   ["スーパー","スーパーマーケット","棚","売り場","商品","コンビニ","買い物"],
   ["雲の部屋","バルコニー","壁紙","ストライプ","雲が部屋","部屋に雲"],
   ["外廊下","日差し","晴れ","青空","マンションの廊下","夏の午後","影"],
-  ["プールと","滑り台","すべり台","スライダー","庭のプール","夏休み","水遊び"]];
+  ["プールと","滑り台","すべり台","スライダー","庭のプール","夏休み","水遊び"],
+  ["公園","遊具","ジャングルジム","ブランコの","夕暮れ","夕焼け"],
+  ["トイレ","洗面所","鏡の前","手洗い","便所"]];
 const KO=[null,["人","誰か","男","女","友達","母","父","先生","影","祖母","おばあ","祖父","子ども","子供","彼","彼女","家族","追いかけ","亡くな"],["犬","いぬ","イヌ"],["猫","ねこ","ネコ"],["傘","かさ","雨"],["椅子","いす","座"],["木","森","林","桜","葉"],["扉","ドア","戸","出口","入口","玄関"],["時計","時間","遅刻"],["風船","誕生日","祭","パーティ"],["魚","さかな","金魚","くじら","クジラ"],["テレビ","画面","映像","ゲーム","ビデオ","番組","映画"],["ベッド","布団","眠","寝"],["花","はな","向日葵","ひまわり","桜"],["街灯","電灯","帰り道","夜道","電柱","灯"],["輪","円","指輪","環","丸"],["自販機","自動販売機","ジュース","コンビニ"],["ぬいぐるみ","くま","クマ","熊","おもちゃ"],
-  ["机","テスト","試験","勉強","宿題"],["電話","公衆電話","スマホ","携帯","連絡"],["ブランコ","遊具","すべり台"],["観覧車","遊園地","ジェットコースター"],["目","視線","見られ","見つめ","覗"],["羽","翼","天使","飛ぶ","飛んで","鳥"],["シャボン玉","泡","バブル"],["電車","列車","新幹線","地下鉄","終電"],["ピアノ","音楽","楽器","歌"],["自分","鏡","もう一人","分身","ドッペル"],["月","満月","月光"],["クラゲ","くらげ","海月","水族館"],["マネキン"],["キリン"],["首の長い","首が長","細長い"],["笑う月","月が笑","顔のある月","月の顔"],["雲が","わたあめ","綿"],["フグ","ふぐ","空飛ぶ魚","魚が空"],["赤ちゃん","赤ん坊","人形","ベビー"],["コーン","三角コーン","工事"],["家が浮","浮かぶ家","家が飛","空飛ぶ家"],["空に窓","浮かぶ窓","窓が浮"],["鳥居","神社"]];
+  ["机","テスト","試験","勉強","宿題"],["電話","公衆電話","スマホ","携帯","連絡"],["ブランコ","遊具","すべり台"],["観覧車","遊園地","ジェットコースター"],["目","視線","見られ","見つめ","覗"],["羽","翼","天使","飛ぶ","飛んで","鳥"],["シャボン玉","泡","バブル"],["電車","列車","新幹線","地下鉄","終電"],["ピアノ","音楽","楽器","歌"],["自分","鏡","もう一人","分身","ドッペル"],["月","満月","月光"],["クラゲ","くらげ","海月","水族館"],["マネキン"],["キリン"],["首の長い","首が長","細長い"],["笑う月","月が笑","顔のある月","月の顔"],["雲が","わたあめ","綿"],["フグ","ふぐ","空飛ぶ魚","魚が空"],["赤ちゃん","赤ん坊","人形","ベビー"],["コーン","三角コーン","工事"],["家が浮","浮かぶ家","家が飛","空飛ぶ家"],["空に窓","浮かぶ窓","窓が浮"],["鳥居","神社"],["キノコ","きのこ","茸"],["ボール","ボールプール","まり"],["虹","にじ","レインボー"]];
 const KC=[[0,["赤","紅"]],[.08,["橙","オレンジ","夕焼け"]],[.15,["黄"]],[.33,["緑"]],[.6,["青","水色"]],[.75,["紫"]],[.9,["ピンク","桃"]]];
 const has=(t,ws)=>ws.reduce((n,w)=>n+(t.includes(w)?1:0),0);
 /* 素材は8つの数： [場面, 天気, 時刻, 色相, 水没, 物1, 物2, 物3]（-1 は「指定なし」） */
@@ -337,19 +339,19 @@ function keywords(t){const f=[-1,0,-9,-1,0,0,0,0];if(!t)return f;
   const os=[];KO.forEach((ws,i)=>{if(ws&&has(t,ws)&&os.length<3)os.push(i)});os.forEach((o,i)=>f[5+i]=o);return f}
 function cleanF(a){if(!Array.isArray(a)||a.length!==8||!a.every(n=>typeof n==="number"&&isFinite(n)))return null;
   const i=(x,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(x)));
-  return[i(a[0],-1,21),i(a[1],0,3),a[2]<-1.5?-9:Math.max(-1,Math.min(1,a[2])),a[3]<0?-1:Math.min(1,a[3]),a[4]?1:0,i(a[5],0,40),i(a[6],0,40),i(a[7],0,40)]}
+  return[i(a[0],-1,23),i(a[1],0,3),a[2]<-1.5?-9:Math.max(-1,Math.min(1,a[2])),a[3]<0?-1:Math.min(1,a[3]),a[4]?1:0,i(a[5],0,43),i(a[6],0,43),i(a[7],0,43)]}
 /* AIによる読み取り（意味は保存せず、素材だけを取り出す） */
 let SAMPLE=null;
 async function aiRead(t){if(!SAMPLE||!t)return null;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
   const prompt=`あなたは夢の映像装置の一部です。次の文章の意味や物語は保存しません。文章から「夢の映像の素材」だけを選び、JSONだけを返してください。
 形式: {"scene":整数,"objects":[整数を最大3個],"weather":整数,"time":数,"hue":数,"flood":真偽}
-scene: 0=黄色い壁の部屋が続く建物（病院・オフィス・地下）, 1=屋内プール, 2=終わりのない階段, 3=窓のある部屋・家, 4=草原と空・屋外, 5=夜の海と月, 6=夕方の教室・学校・試験, 7=夜の駅のホーム・電車, 8=吹き抜けのショッピングモール・デパート, 9=雲の上を飛ぶ, 10=落ちていく・高い所, 11=扉の続くホテルの廊下・知らない部屋・追いかけられる, 12=窓の外が海の中や宇宙になっている寝室・部屋が水浸し, 13=真っ暗な空の下の緑の丘と小道と小さな家, 14=どこまでも続くリビング（ソファとテレビ）, 15=ピンクの壁と芝生・空へ伸びる道, 16=霧の駐車場に立つドア, 17=夜の住宅街・人形が立つ道, 18=誰もいないスーパーマーケット, 19=床が雲の部屋と青空のバルコニー, 20=日差しの強い外廊下と青空, 21=庭のプールと滑り台・夏
-objects: 1=人影 2=犬 3=猫 4=傘 5=椅子 6=木 7=扉 8=時計 9=風船 10=魚 11=テレビ 12=ベッド 13=花 14=街灯 15=輪 16=自販機 17=ぬいぐるみ 18=机 19=公衆電話 20=ブランコ 21=観覧車 22=大きな目 23=羽 24=シャボン玉 25=電車 26=ピアノ 27=もう一人の自分 28=大きな月 29=クラゲ 30=マネキン 31=キリン 32=首の長い人 33=笑う月 34=雲のかたまり 35=空を泳ぐフグ 36=大きな赤ちゃん人形 37=三角コーン 38=空に浮かぶ家 39=空に浮かぶ窓 40=鳥居
+scene: 0=黄色い壁の部屋が続く建物（病院・オフィス・地下）, 1=屋内プール, 2=終わりのない階段, 3=窓のある部屋・家, 4=草原と空・屋外, 5=夜の海と月, 6=夕方の教室・学校・試験, 7=夜の駅のホーム・電車, 8=吹き抜けのショッピングモール・デパート, 9=雲の上を飛ぶ, 10=落ちていく・高い所, 11=扉の続くホテルの廊下・知らない部屋・追いかけられる, 12=窓の外が海の中や宇宙になっている寝室・部屋が水浸し, 13=真っ暗な空の下の緑の丘と小道と小さな家, 14=どこまでも続くリビング（ソファとテレビ）, 15=ピンクの壁と芝生・空へ伸びる道, 16=霧の駐車場に立つドア, 17=夜の住宅街・人形が立つ道, 18=誰もいないスーパーマーケット, 19=床が雲の部屋と青空のバルコニー, 20=日差しの強い外廊下と青空, 21=庭のプールと滑り台・夏, 22=夕暮れの誰もいない公園と遊具, 23=チェック柄の床の学校のトイレ・洗面所
+objects: 1=人影 2=犬 3=猫 4=傘 5=椅子 6=木 7=扉 8=時計 9=風船 10=魚 11=テレビ 12=ベッド 13=花 14=街灯 15=輪 16=自販機 17=ぬいぐるみ 18=机 19=公衆電話 20=ブランコ 21=観覧車 22=大きな目 23=羽 24=シャボン玉 25=電車 26=ピアノ 27=もう一人の自分 28=大きな月 29=クラゲ 30=マネキン 31=キリン 32=首の長い人 33=笑う月 34=雲のかたまり 35=空を泳ぐフグ 36=大きな赤ちゃん人形 37=三角コーン 38=空に浮かぶ家 39=空に浮かぶ窓 40=鳥居 41=キノコ 42=ボール 43=虹
 weather: 0=なし 1=雨 2=雪 3=霧。 time: -1=深夜 〜 0=夕方 〜 1=真昼。 hue: 文章に強い色があれば色相（0=赤, .15=黄, .33=緑, .6=青, .75=紫, .9=ピンク）、なければ -1。 flood: 水や沈む感じがあれば true。
 文章に直接出てこなくても、雰囲気や感情から連想して選んでください。不安や嫌な記憶なら暗く、懐かしい記憶なら夕方や昼に。
 文章: """${t.slice(0,400)}"""`;
   try{const v=await SAMPLE.json(prompt,{modelTier:"quick",signal:ac.signal});clearTimeout(to);if(!v||typeof v!=="object")return null;
-    const os=(Array.isArray(v.objects)?v.objects:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=40).slice(0,3);
+    const os=(Array.isArray(v.objects)?v.objects:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=43).slice(0,3);
     return cleanF([Number.isInteger(v.scene)?v.scene:-1,Number.isInteger(v.weather)?v.weather:0,typeof v.time==="number"?v.time:-9,typeof v.hue==="number"?v.hue:-1,v.flood?1:0,os[0]||0,os[1]||0,os[2]||0])}
   catch(e){clearTimeout(to);if(e&&e.code==="not_granted"){SAMPLE=null;aiStat("AI: 使えません（キーワードで読み取ります）")}return null}}
 function merge(k,a){if(!a)return k;const f=a.slice();const os=[...new Set([k[5],k[6],k[7],a[5],a[6],a[7]].filter(Boolean))].slice(0,3);
@@ -456,7 +458,7 @@ async function aiLife(){if(!SAMPLE)return;const d=new Date(),wd="日月火水木
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
   try{const v=await SAMPLE.json(prompt,{modelTier:"quick",signal:ac.signal});clearTimeout(to);if(v&&Array.isArray(v.items))v.items.slice(0,10).forEach(addLife)}catch(e){clearTimeout(to)}}
 function situ(){const d=new Date(),h=d.getHours(),m=d.getMonth()+1,we=d.getDay()%6===0;let sc,L;
-  if(h<5){sc=[12,14,0,11,5];L=-.9}else if(h<9){sc=we?[3,4,13]:[7,6,20];L=.2}else if(h<16){sc=we?[21,15,19,4,8,18]:[6,18,8,20,15];L=.8}else if(h<20){sc=[17,7,13,6,15];L=-.05}else{sc=[14,12,17,5,7];L=-.75}
+  if(h<5){sc=[12,14,0,11,5];L=-.9}else if(h<9){sc=we?[3,4,13]:[7,6,20];L=.2}else if(h<16){sc=we?[21,15,19,4,8,18]:[6,18,8,20,15];L=.8;if(!we)sc.push(23)}else if(h<20){sc=[17,7,13,6,15,22];L=-.05}else{sc=[14,12,17,5,7];L=-.75}
   if(m>=7&&m<=8&&h>=9&&h<18)sc=sc.concat([21,20,1]);
   return{sc,L,w:(m===12||m<=2)?2:(m===6?1:-1)}}
 /* ── 自分の写真（この端末の中だけ） ── */
@@ -546,7 +548,11 @@ float shape(vec3 q,float ty,float k){
  if(ty<37.5){float h=clamp(q.y/.75,0.,1.);return min(max(length(q.xz)-mix(.2,.035,h),abs(q.y-.375)-.375)*.8,sdBox(q-vec3(0.,.02,0.),vec3(.26,.02,.26)));}
  if(ty<38.5){vec3 c=q-vec3(0.,2.6,0.);c.xy=rot(sin(T*.3+k)*.25)*c.xy;float d=sdBox(c,vec3(.55,.7,.5));vec3 rr=c-vec3(0.,.7,0.);d=min(d,max(max(abs(rr.x)*.8+rr.y*.8-.45,-rr.y),abs(rr.z)-.55));d=min(d,sdBox(c-vec3(.25,1.05,0.),vec3(.08,.2,.08)));return min(d,sdBox(c-vec3(0.,-.85,0.),vec3(.05,.15,.05)));}
  if(ty<39.5){vec3 c=q-vec3(0.,3.,0.);float d=max(sdBox(c,vec3(.42,.42,.08)),-sdBox(c-vec3(0.,0.,-.05),vec3(.34,.34,.1)));d=min(d,sdBox(c-vec3(0.,0.,.06),vec3(.35,.35,.02)));return min(d,length(c-vec3(0.,.05,.02))-.08);}
- vec3 l=vec3(abs(q.x)-.9,q.y,q.z);float d=sdCap(l,vec3(0.),vec3(0.,2.6,0.),.1);d=min(d,sdBox(q-vec3(0.,2.7,0.),vec3(1.35,.09,.13)));return min(d,sdBox(q-vec3(0.,2.2,0.),vec3(1.1,.06,.08)));}
+ if(ty<40.5){vec3 l=vec3(abs(q.x)-.9,q.y,q.z);float d=sdCap(l,vec3(0.),vec3(0.,2.6,0.),.1);d=min(d,sdBox(q-vec3(0.,2.7,0.),vec3(1.35,.09,.13)));return min(d,sdBox(q-vec3(0.,2.2,0.),vec3(1.1,.06,.08)));}
+ if(ty<41.5)return min(sdCap(q,vec3(0.),vec3(0.,.6,0.),.12),max(length(q-vec3(0.,.55,0.))-.45,.55-q.y));
+ if(ty<42.5)return length(q-vec3(0.,.35,0.))-.35;
+ {float rr=length(q.xy);return max(max(abs(rr-2.2)-.35,abs(q.z)-.05),-q.y);}
+ }
  vec3 c=q-vec3(0.,1.6+sin(T*.6+k)*.25,0.);float bell=max(max(length(c)-.5,-c.y),-(length(c-vec3(0.,-.1,0.))-.42));float tt=1000.;
  for(int i=0;i<5;i++){float fi=float(i);vec3 a=vec3(cos(fi*1.26)*.3,0.,sin(fi*1.26)*.3);tt=min(tt,sdCap(c,a,a+vec3(sin(T+fi)*.1,-1.1,cos(T*.8+fi)*.1),.02));}
  return min(bell,tt);}
@@ -620,7 +626,10 @@ vec3 objShade(vec3 p,vec3 n,vec3 rd,float ty){vec4 l=objL(p);vec3 q=l.xyz;float 
  else if(ty<37.5){al=vec3(.95,.35,.1);if(abs(q.y-.32)<.06||abs(q.y-.52)<.05)al=vec3(.95);}
  else if(ty<38.5){al=vec3(.85,.6,.55);if(q.y>3.25)al=vec3(.15);if(abs(fract(q.x*2.4)-.5)<.22&&abs(fract((q.y-2.6)*2.)-.5)<.2&&abs(q.y-2.6)<.6)al=vec3(.95);}
  else if(ty<39.5){vec3 c=q-vec3(0.,3.,0.);al=c.z>.03?vec3(.1):vec3(.95);if(length(c-vec3(0.,.05,.02))<.1)al=vec3(.7,.6,.55);}
- else{al=vec3(.8,.15,.1);if(q.y>2.76)al=vec3(.1);}
+ else if(ty<40.5){al=vec3(.8,.15,.1);if(q.y>2.76)al=vec3(.1);}
+ else if(ty<41.5){al=vec3(.92,.88,.8);if(q.y>.55){al=vec3(.85,.12,.1);vec3 nn=normalize(q-vec3(0.,.55,0.));if(length(fract(nn.xz*2.5+.5)-.5)<.17)al=vec3(.97);}}
+ else if(ty<42.5){vec3 nn=normalize(q-vec3(0.,.35,0.));float a=atan(nn.z,nn.x);al=.55+.45*cos(6.2831*(floor(a/1.047)/6.+vec3(0.,.33,.67)));if(abs(nn.y)>.92)al=vec3(.97);}
+ else{float rr=length(q.xy);al=.5+.5*cos(6.2831*(clamp((rr-1.85)/.7,0.,1.)*.8+vec3(0.,.33,.67)));em=al*.35;}
  float o=ao(p,n);return al*(AMB*(.45+.55*(.5+.5*n.y))*o+KEYC*max(dot(n,KEYD),0.)*(.5+.5*o))+em;}
 vec3 shade(vec3 ro,vec3 rd,out float t){gO=ro;t=march(ro,rd,TMAX);if(t>=TMAX-.01)return fogit(bg(rd),TMAX,rd);vec3 p=ro+rd*t;vec3 n=nor(p);vec2 od=objD(p);
  return fogit(od.x<.01?objShade(p,n,rd,od.y):light(p,n,rd,t),t,rd);}
@@ -1065,7 +1074,41 @@ vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al=vec3(.3,.5,.2);
  return al*(vec3(1.,.92,.75)*1.6*max(dot(n,SUN()),0.)*s+vec3(.4,.5,.7)*.45*o);}
 void camPath(out vec3 ro,out vec3 ta){ro=vec3(sin(T*.1)*.8,.98+sin(T*.6)*.03,2.+sin(T*.07)*.5);ta=vec3(sin(T*.05)*1.5,1.9,11.);}
 float waterLevel(){return .9;}
-vec3 underTint(vec3 c,vec3 fp,float d){return mix(c*vec3(.3,.7,.9)*(1.+caus(fp.xz*1.5)*.6),vec3(.1,.45,.6),1.-exp(-d*.6));}`}
+vec3 underTint(vec3 c,vec3 fp,float d){return mix(c*vec3(.3,.7,.9)*(1.+caus(fp.xz*1.5)*.6),vec3(.1,.45,.6),1.-exp(-d*.6));}`},
+{steps:80,k:.8,tmax:60,water:0,defs:"#define OBX 2.5\n#define OBZ 10.\n#define OBS 1.\n#define GROUND(b) 0.\n#define AMB vec3(.35,.33,.45)\n#define KEYC vec3(1.,.7,.5)\n#define KEYD SUN()\n",map:`
+mat2 rr2(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+vec3 SUN(){return normalize(vec3(-.6,.18,1.));}
+float globe(vec3 p){vec3 q=p-vec3(3.,1.2,8.);float r=length(q);float a=atan(q.z,q.x);float la=asin(clamp(q.y/max(r,.001),-1.,1.));float g=min(abs(fract(a/.5236+.5)-.5)*.5236*r,abs(fract(la/.3927+.5)-.5)*.3927*r)-.025;return max(abs(r-1.2)-.03,g)*.8;}
+float slideS(vec3 p){vec3 q=p-vec3(-3.,0.,10.);float pl=sdBox(q-vec3(0.,1.8,-1.),vec3(.5,.05,.5));pl=min(pl,sdBox(vec3(abs(q.x)-.45,q.y-.9,abs(q.z+1.)-.45),vec3(.04,.9,.04)));
+vec3 r=q-vec3(0.,1.,.75);r.yz=rr2(.6)*r.yz;float ch=sdBox(r,vec3(.35,.04,1.5));ch=min(ch,sdBox(vec3(abs(r.x)-.35,r.y-.1,r.z),vec3(.03,.1,1.5)));return min(pl,ch);}
+float swing(vec3 p){vec3 q=p-vec3(0.,0.,14.);vec3 l=vec3(abs(q.x)-1.6,q.y,abs(q.z));float fr=sdCap(l,vec3(0.,0.,.6),vec3(0.,2.4,0.),.05);fr=min(fr,sdCap(q,vec3(-1.6,2.4,0.),vec3(1.6,2.4,0.),.05));
+vec3 s=vec3(abs(q.x)-.7,q.y-2.4,q.z);s.yz=rr2(sin(T*1.1+sign(q.x)*1.7)*.4)*s.yz;fr=min(fr,sdBox(s-vec3(0.,-1.9,0.),vec3(.25,.03,.1)));return min(fr,sdBox(vec3(abs(s.x)-.22,s.y+.95,s.z),vec3(.008,.95,.008)));}
+float smap(vec3 p){return min(min(p.y,globe(p)),min(slideS(p),swing(p)));}`+SKY,body:`
+vec3 bg(vec3 rd){float a=atan(rd.x,rd.z);vec3 c=mix(vec3(.95,.55,.45),vec3(.25,.2,.45),pow(clamp(rd.y*2.5,0.,1.),.6));c+=vec3(1.,.6,.35)*pow(max(dot(rd,SUN()),0.),8.)*.6;c=mix(c,vec3(.55,.38,.5),smoothstep(.5,.8,fbm3(vec2(a*2.,rd.y*8.)))*.5*step(0.,rd.y));if(rd.y<.03+.025*n2(vec2(a*25.,0.)))c=vec3(.12,.09,.14);return c;}
+vec3 fogit(vec3 c,float t,vec3 rd){if(t>TMAX-.05)return c;return mix(c,vec3(.55,.42,.5),1.-exp(-t*(.03+P.z*.04)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al=mix(vec3(.45,.4,.3),vec3(.22,.33,.14),smoothstep(.4,.6,n2(p.xz*.3)));
+ if(globe(p)<.02)al=.5+.5*cos(6.2831*(floor(p.y*3.)/5.+vec3(0.,.33,.67)));
+ else if(slideS(p)<.02)al=p.y>1.75||abs(p.x+3.)>.3?vec3(.8,.15,.1):vec3(.95,.75,.15);
+ else if(swing(p)<.02)al=p.y>2.3||abs(abs(p.x)-1.6)<.1?vec3(.15,.35,.7):vec3(.8,.2,.15);
+ float s=shd(p+n*.03,SUN());float o=ao(p,n);return al*(KEYC*1.4*max(dot(n,SUN()),0.)*s+AMB*o*.9);}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(sin(T*.05)*2.,1.4,2.+sin(T*.04)*2.);ta=vec3(sin(T*.07)*1.5,1.,10.);}`},
+{steps:80,k:.85,tmax:30,water:0,defs:"#define OBC 0.\n#define OBX .8\n#define OBZ 9.\n#define OBS .8\n#define GROUND(b) 0.\n#define AMB vec3(.55,.56,.6)\n#define KEYC vec3(.95,.97,1.)\n#define KEYD vec3(0.,1.,0.)\n",map:`
+float stalls(vec3 p){float zc=mod(p.z,1.6)-.8;float pa=sdBox(vec3(p.x+2.4,p.y-1.05,zc),vec3(.6,.9,.02));float dr=sdBox(vec3(p.x+1.8,p.y-1.05,zc),vec3(.02,.9,.76));return max(min(pa,dr),abs(p.z-5.)-5.);}
+float sinks(vec3 p){float zc=mod(p.z,1.6)-.8;vec3 q=vec3(p.x-2.65,p.y-.85,zc);float b=sdBox(q,vec3(.3,.1,.32))-.04;b=max(b,-sdBox(q-vec3(0.,.1,0.),vec3(.24,.1,.26)));return max(min(b,sdCap(q,vec3(0.,-.1,0.),vec3(0.,-.85,0.),.04)),abs(p.z-5.)-5.);}
+float smap(vec3 p){return min(min(-sdBox(p-vec3(0.,1.5,5.),vec3(3.,1.5,7.)),stalls(p)),sinks(p));}`,body:`
+vec3 bg(vec3 rd){return vec3(0.);}
+vec3 fogit(vec3 c,float t,vec3 rd){return mix(c,vec3(.55,.57,.6),1.-exp(-t*(.015+P.z*.03)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al=vec3(.8),em=vec3(0.);
+ if(p.y<.01){vec2 g=floor(p.xz*1.6);al=mod(g.x+g.y,2.)<.5?vec3(.9):vec3(.06);}
+ else if(p.y>2.99){vec2 g=fract(p.xz*1.6);al=vec3(.85)*(min(g.x,g.y)<.03?.8:1.);if(abs(p.x)<.7&&abs(mod(p.z,4.)-2.)<.5)em=vec3(1.,1.,.97)*1.3;}
+ else if(stalls(p)<.02)al=vec3(.8,.12,.1);
+ else if(sinks(p)<.02)al=vec3(.95);
+ else{al=p.y<1.25?vec3(.12,.45,.22):vec3(.55,.75,.92);if(p.y>1.25&&p.y<1.35)al=vec3(.9);
+  if(p.y>1.35){float u=abs(p.x)>2.98?p.z:p.x;vec2 tq=vec2(mod(u,1.6)-.8,p.y-2.1);float rr=length(tq*vec2(1.,1.2));float cn=abs(rr-.32)-.03+(n2(tq*40.)-.5)*.03;
+   if(cn<0.)al=vec3(.18,.55,.22);else if(rr<.32&&n2(tq*30.+u)>.55)al=mix(al,vec3(.3,.7,.35),.6);if(abs(tq.x+(n2(vec2(tq.y*20.,u))-.5)*.03)<.03&&tq.y<-.28&&tq.y>-.7)al=vec3(.45,.28,.15);}
+  if(p.x>2.98&&p.z<10.){float zc=mod(p.z,1.6)-.8;vec2 m=vec2(zc,p.y-1.75);if(abs(m.x)<.3&&m.y>-.35&&(m.y<.15||length(vec2(m.x,m.y-.15))<.3)){al=vec3(.65,.7,.75);em=vec3(.12)+vec3(.5,.08,.06)*step(m.x,-.05)*.4;}}}
+ float o=ao(p,n);return al*(AMB*o+KEYC*.35*max(n.y,0.))+em;}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(.3+sin(T*.07)*.4,1.5,-.5+sin(T*.04)*1.);ta=vec3(sin(T*.05)*.6,1.3,10.);}`}
 ];
 const NS=SC.length;
 const buildFS=s=>HEAD+`#define STEPS ${s.steps}\n#define STEPK ${s.k}\n#define TMAX ${s.tmax.toFixed(1)}\n`+(s.water?"#define WATER\n":"")+s.defs+s.map+OBJ+COMMON+s.body+MAIN;
@@ -1107,7 +1150,8 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D F;uniform vec2 R;uniform float T,gli,gy,dm,sf;uniform vec4 O1,O2,LK;
+uniform sampler2D F;uniform vec2 R;uniform float T,gli,gy,dm,sf;uniform vec4 O1,O2,LK,DC;
+float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 orb(vec4 o,vec2 uv){if(o.w<=0.)return vec3(0.);vec2 d=(uv-o.xy)*vec2(R.x/R.y,1.);float r=length(d)/o.z;return vec3(1.,.93,.82)*o.w*(exp(-r*r*2.)*1.4+exp(-r*.9)*.35);}
 void main(){vec2 uv=gl_FragCoord.xy/R;vec2 u=uv;
@@ -1128,6 +1172,14 @@ if(LK.x>.5&&LK.y>0.){float L2=dot(c,vec3(.3,.59,.11));vec3 g=c;float md=LK.x;
  else if(md<9.5){g=vec3(smoothstep(.12,.88,L2));g*=.85+.15*step(.5,fract(uv.y*120.));g+=.12*exp(-pow((fract(uv.y-T*.08)-.5)*14.,2.));}
  if(md>9.5){float v2=dot(uv-.5,uv-.5);g=((c-.5)*1.25+.5)*(1.35-v2*2.6)+vec3(-.02,0.,.05);}
  c=mix(c,g,LK.y);}
+if(DC.x>.5&&DC.z>0.){float ar=R.x/R.y;vec2 q=vec2(uv.x*ar,uv.y);float md=DC.x,sd=DC.y;
+ if(md<1.5){vec2 c0=vec2(ar*(.3+.4*fract(sd*7.)),-.25-.2*fract(sd*3.));float rr=length(q-c0),r0=.85+.25*fract(sd*5.),w=.09;float t=(rr-r0)/w;if(t>0.&&t<1.){vec3 rb=.5+.5*cos(6.2831*((1.-t)*.8+vec3(0.,.33,.67)));c=mix(c,c*.4+rb*.75,.8*smoothstep(0.,.2,t)*smoothstep(1.,.8,t)*DC.z);}}
+ else if(md<2.5){for(int i=0;i<3;i++){float fi=float(i);vec2 cp=vec2(ar*(.2+.6*hh(vec2(sd,fi))),.35+.45*hh(vec2(fi,sd))+sin(T*.6+fi*2.)*.02);float s=.05+.06*hh(vec2(fi+3.,sd));float bl=abs(sin(T*.5+fi*1.7))>.07?1.:.08;vec2 e=(q-cp)/vec2(s,s*.55*bl);float d=length(e);
+  if(d<1.){vec3 ir=.5+.5*cos(6.2831*(hh(vec2(fi,sd+1.))+vec3(0.,.3,.6)));float rr=length(q-cp)/s;vec3 ec=rr<.18?vec3(.02):(rr<.45?ir*.8:vec3(.95,.94,.92));c=mix(c,ec,smoothstep(1.,.9,d)*DC.z*.95);}
+  else if(d<1.12)c=mix(c,vec3(.15,.1,.12),DC.z*.6);}}
+ else if(md<3.5){vec2 cl=floor(q*14.),f=fract(q*14.)-.5;float h0=hh(cl+sd);if(h0>.9){float tw=.5+.5*sin(T*3.+h0*40.);vec2 a=abs(f);float v=exp(-a.x*60.)*exp(-a.y*7.)+exp(-a.y*60.)*exp(-a.x*7.);c+=vec3(1.,.95,.85)*v*tw*.7*DC.z;}}
+ else{for(int i=0;i<8;i++){float fi=float(i);float rr=.03+.05*hh(vec2(fi,sd+2.));vec2 cp=vec2(ar*hh(vec2(fi,sd)),fract(hh(vec2(sd,fi))+T*.04*(.5+hh(vec2(fi,fi)))));cp.y=cp.y*1.2-.1;float d=length(q-cp);
+  float ring=smoothstep(.008,0.,abs(d-rr));vec3 irid=.6+.4*cos(6.2831*(d/rr*.6+T*.1+vec3(0.,.33,.67)));c=mix(c,c+irid*.35,ring*DC.z);if(d<rr)c+=vec3(.06)*DC.z+exp(-length(q-cp+vec2(rr*.35,-rr*.35))/(rr*.12))*.4*DC.z;}}}
 c+=orb(O1,uv)+orb(O2,uv);
 c+=(h(gl_FragCoord.xy+fract(T*7.))-.5)*.05;
 c*=1.-.1*pow(length(uv-.5)*1.3,2.);c=mix(c,vec3(.12,.15,.19),dm);
@@ -1137,7 +1189,7 @@ const cv=$("cv");const gl=cv.getContext("webgl",{preserveDrawingBuffer:true,anti
 const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 function shd(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
 function compile(fs){const f=shd(gl.FRAGMENT_SHADER,fs),v=shd(gl.VERTEX_SHADER,VS);if(!f||!v)return null;const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);
-  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(p));return null}const U={};["R","T","P","Q","Ob","W","S","F","S2","FX","FM","LK","K","Z","RO","FL","SH","gli","gy","dm","sf","O1","O2"].forEach(n=>U[n]=gl.getUniformLocation(p,n));return{p,U}}
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(p));return null}const U={};["R","T","P","Q","Ob","W","S","F","S2","FX","FM","LK","DC","K","Z","RO","FL","SH","gli","gy","dm","sf","O1","O2"].forEach(n=>U[n]=gl.getUniformLocation(p,n));return{p,U}}
 const progs=[];const getProg=i=>{if(progs[i]===undefined)progs[i]=compile(buildFS(SC[i]));return progs[i]};
 let post=null,fbk=null,fS=null,tS=null,fS2=null,tS2=null,fN=0,FT=[null,null],FB=[null,null],fi=0,W=0,H=0,sw=0,sh=0,budget=62000;
 function mkTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
@@ -1158,12 +1210,12 @@ const rec={look:[],mot:[],cam:[],sc:[]};
 function vary(key,n,pNone){if(Math.random()<pNone)return 0;let v,t=0;do v=1+Math.floor(Math.random()*n);while(rec[key].includes(v)&&t++<10);rec[key].push(v);if(rec[key].length>3)rec[key].shift();return v}
 function makeClip(a,b,now){const v=a.v,u=b.v,fa=a.f,fb=b.f,seed=Math.abs((v.reduce((s,x,i)=>s+x*(i+1)*997,0)+u[3]*311)|0);
   let scene=fa[0]>=0?fa[0]:(fb[0]>=0&&Math.random()<.5?fb[0]:Math.floor(fr(v[0]*7.31+v[3]*3.7+v[6]*1.3+v[1]*2.9)*NS));
-  let os=[...new Set([fa[5],fb[5],fa[6],fb[6],fa[7]].filter(Boolean))].slice(0,3);if(!os.length&&v[2]>.45)os=[1+Math.floor(fr(v[2]*17.3+u[5]*5.1)*40)];
+  let os=[...new Set([fa[5],fb[5],fa[6],fb[6],fa[7]].filter(Boolean))].slice(0,3);if(!os.length&&v[2]>.45)os=[1+Math.floor(fr(v[2]*17.3+u[5]*5.1)*43)];
   const tm=fa[2]>-2?fa[2]:(fb[2]>-2?fb[2]:Math.max(-1,Math.min(1,(v[2]-v[3])*1.4)));
   const hue=fa[3]>=0?fa[3]:fb[3];
   return{scene,os,hue:v[5]*.6+u[5]*.4,L:tm,fog:Math.min(1,v[6]+((fa[1]===3||fb[1]===3)?.7:0)),speed:v[7],weather:fa[1]||fb[1]||0,tint:hue>=0?hue:0,tintS:hue>=0?1:0,
     flood:(fa[4]||fb[4])?.6+u[4]*.6:(u[4]>.75?.4:0),sd:(v[0]*37+u[1]*11)%50,seed,t0:now,dur:(q=>q<.3?2600+Math.random()*2600:q<.8?7000+Math.random()*5000:14000+Math.random()*6000)(Math.random()),off:fr(v[1]*13.7)*60,ts:[.35,.6,1,1,1,1.4,1.9][Math.random()*7|0],cam:vary("cam",8,.3),side:Math.random()*6.28,look:vary("look",10,.35),lookA:.45+Math.random()*.45,mot:vary("mot",7,.35),motA:.5+Math.random()*.7,
-    giant:Math.random()<.16?1.2+Math.random():0,flip:Math.random()<.07,mirror:Math.random()<.08,fl:Math.random()<.18?1.2+Math.random()*2.5:0}}
+    giant:Math.random()<.16?1.2+Math.random():0,flip:Math.random()<.07,mirror:Math.random()<.08,fl:Math.random()<.18?1.2+Math.random()*2.5:0,dc:Math.random()<.35?1+(Math.random()*4|0):0,dcs:Math.random()*10}}
 const Y2=s=>`${1984+s%17}. ${1+s%12}.${String(1+(s>>3)%28).padStart(2,"0")}`,TM=s=>`${s%2?"PM":"AM"} ${1+(s>>2)%11}:${String((s>>5)%60).padStart(2,"0")}`;
 let cur=null,upcoming=null,clipN=0,mineQ=[],lastScene=-1,mixedSet=new Set(),seen=new Set();
 function pick(){const P=poolNow();return P[Math.random()*P.length|0]}
@@ -1175,7 +1227,7 @@ function plan(now){let a=pick(),b=pick(),tries=0;
   if(Math.random()<.3){const s=situ(),sc=s.sc[Math.random()*s.sc.length|0];if(!(gl&&getProg(sc)===null)){c.scene=sc;c.L=s.L;if(s.w>0&&Math.random()<.5)c.weather=s.w}}
   c.clear=Math.random()<(c.scene>=12?.65:.4)?.7+Math.random()*.3:0;
   rec.sc.push(c.scene);if(rec.sc.length>4)rec.sc.shift();
-  if(Math.random()<.3){const o=1+Math.floor(Math.random()*40);if(!c.os.includes(o))c.os=[...c.os,o].slice(-3)}
+  if(Math.random()<.3){const o=1+Math.floor(Math.random()*43);if(!c.os.includes(o))c.os=[...c.os,o].slice(-3)}
   if(Math.random()<.55){let s=makeClip(pick(),pick(),now),t2=0;while((s.scene===c.scene||(gl&&getProg(s.scene)===null))&&t2++<8)s=makeClip(pick(),pick(),now);if(s.scene!==c.scene){s.giant=0;s.flip=s.mirror=false;c.sec=s;c.mixAmt=.35+Math.random()*.45;c.mixSc=1.2+Math.random()*2.2}}
   if(PH.length&&Math.random()<.4){c.photo=Math.random()*PH.length|0;c.sec=null;c.mixAmt=.4+Math.random()*.4;c.mixSc=1.+Math.random()*2.5}
   return c}
@@ -1227,7 +1279,7 @@ function frame(now){requestAnimationFrame(frame);if(!gl||!post||!fbk)return;cons
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,FT[fi]);gl.uniform1i(U.F,0);
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,(now/1000)%300);dimV+=(dimT-dimV)*.12;gl.uniform1f(U.dm,dimV);gl.uniform1f(U.gli,gli);gl.uniform1f(U.gy,gy);
   const ov=i=>{const o=orbs[i];if(!o)return[0,0,0,0];return[o.x,o.y,.035*(1+.15*Math.sin(now/300)),Math.sin(Math.PI*(now-o.b)/o.life)]};
-  gl.uniform4f(U.LK,cur?cur.look||0:0,cur?(cur.lookA||0)*Math.min(1,(now-cur.t0)/TR):0,cur?cur.clear||0:0,0);gl.uniform1f(U.sf,shot?0:1);gl.uniform4fv(U.O1,shot?[0,0,0,0]:ov(0));gl.uniform4fv(U.O2,shot?[0,0,0,0]:ov(1));gl.drawArrays(gl.TRIANGLES,0,3);if(shot){shotPending=false;saveShot()}}
+  gl.uniform4f(U.DC,cur?cur.dc||0:0,cur?cur.dcs||0:0,cur?Math.min(1,(now-cur.t0)/TR):0,0);gl.uniform4f(U.LK,cur?cur.look||0:0,cur?(cur.lookA||0)*Math.min(1,(now-cur.t0)/TR):0,cur?cur.clear||0:0,0);gl.uniform1f(U.sf,shot?0:1);gl.uniform4fv(U.O1,shot?[0,0,0,0]:ov(0));gl.uniform4fv(U.O2,shot?[0,0,0,0]:ov(1));gl.drawArrays(gl.TRIANGLES,0,3);if(shot){shotPending=false;saveShot()}}
 var shotPending=false;
 requestAnimationFrame(frame);
 
