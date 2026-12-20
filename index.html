@@ -298,7 +298,7 @@ textarea:focus{outline:none}
 {
 const $=id=>document.getElementById(id);
 /* ───────── 言葉 → 夢の素材 ───────── */
-const SCN=["黄色い部屋の連なり","屋内プール","終わりのない階段","光の差す部屋","草原","夜の海","夕方の教室","夜の駅のホーム","吹き抜けのショッピングモール","雲の上","落ちていく吹き抜け","扉の続く廊下","窓の外が別の世界の寝室","真っ暗な空の下の丘","どこまでも続く居間","ピンクの壁と空へ続く道","霧の駐車場のドア","夜の住宅街","誰もいないスーパー","雲の床の部屋","日差しの外廊下","庭のプールと滑り台","夕暮れの公園の遊具","チェック柄の床のトイレ"];
+const SCN=["黄色い部屋の連なり","屋内プール","終わりのない階段","光の差す部屋","草原","夜の海","夕方の教室","夜の駅のホーム","吹き抜けのショッピングモール","雲の上","落ちていく吹き抜け","扉の続く廊下","窓の外が別の世界の寝室","真っ暗な空の下の丘","どこまでも続く居間","ピンクの壁と空へ続く道","霧の駐車場のドア","夜の住宅街","誰もいないスーパー","雲の床の部屋","日差しの外廊下","庭のプールと滑り台","夕暮れの公園の遊具","チェック柄の床のトイレ","団地の外廊下"];
 const OBN=["","人影","犬","猫","傘","椅子","木","扉","時計","風船","魚","テレビ","ベッド","花","街灯","輪","自販機","ぬいぐるみ","机","公衆電話","ブランコ","観覧車","目","羽","シャボン玉","電車","ピアノ","もう一人の自分","大きな月","クラゲ","マネキン","キリン","首の長い人","笑う月","雲のかたまり","空を泳ぐフグ","大きな赤ちゃん人形","三角コーン","空に浮かぶ家","空に浮かぶ窓","鳥居","キノコ","ボール","虹"];
 const WN=["","雨","雪","霧"];
 const KS=[["廊下","迷路","オフィス","病院","地下","蛍光灯","バックルーム","建物","会社","施設","迷"],
@@ -324,7 +324,8 @@ const KS=[["廊下","迷路","オフィス","病院","地下","蛍光灯","バ�
   ["外廊下","日差し","晴れ","青空","マンションの廊下","夏の午後","影"],
   ["プールと","滑り台","すべり台","スライダー","庭のプール","夏休み","水遊び"],
   ["公園","遊具","ジャングルジム","ブランコの","夕暮れ","夕焼け"],
-  ["トイレ","洗面所","鏡の前","手洗い","便所"]];
+  ["トイレ","洗面所","鏡の前","手洗い","便所"],
+  ["団地","マンションの外廊下","外廊下","ベランダ","集合住宅","共用廊下"]];
 const KO=[null,["人","誰か","男","女","友達","母","父","先生","影","祖母","おばあ","祖父","子ども","子供","彼","彼女","家族","追いかけ","亡くな"],["犬","いぬ","イヌ"],["猫","ねこ","ネコ"],["傘","かさ","雨"],["椅子","いす","座"],["木","森","林","桜","葉"],["扉","ドア","戸","出口","入口","玄関"],["時計","時間","遅刻"],["風船","誕生日","祭","パーティ"],["魚","さかな","金魚","くじら","クジラ"],["テレビ","画面","映像","ゲーム","ビデオ","番組","映画"],["ベッド","布団","眠","寝"],["花","はな","向日葵","ひまわり","桜"],["街灯","電灯","帰り道","夜道","電柱","灯"],["輪","円","指輪","環","丸"],["自販機","自動販売機","ジュース","コンビニ"],["ぬいぐるみ","くま","クマ","熊","おもちゃ"],
   ["机","テスト","試験","勉強","宿題"],["電話","公衆電話","スマホ","携帯","連絡"],["ブランコ","遊具","すべり台"],["観覧車","遊園地","ジェットコースター"],["目","視線","見られ","見つめ","覗"],["羽","翼","天使","飛ぶ","飛んで","鳥"],["シャボン玉","泡","バブル"],["電車","列車","新幹線","地下鉄","終電"],["ピアノ","音楽","楽器","歌"],["自分","鏡","もう一人","分身","ドッペル"],["月","満月","月光"],["クラゲ","くらげ","海月","水族館"],["マネキン"],["キリン"],["首の長い","首が長","細長い"],["笑う月","月が笑","顔のある月","月の顔"],["雲が","わたあめ","綿"],["フグ","ふぐ","空飛ぶ魚","魚が空"],["赤ちゃん","赤ん坊","人形","ベビー"],["コーン","三角コーン","工事"],["家が浮","浮かぶ家","家が飛","空飛ぶ家"],["空に窓","浮かぶ窓","窓が浮"],["鳥居","神社"],["キノコ","きのこ","茸"],["ボール","ボールプール","まり"],["虹","にじ","レインボー"]];
 const KC=[[0,["赤","紅"]],[.08,["橙","オレンジ","夕焼け"]],[.15,["黄"]],[.33,["緑"]],[.6,["青","水色"]],[.75,["紫"]],[.9,["ピンク","桃"]]];
@@ -339,13 +340,13 @@ function keywords(t){const f=[-1,0,-9,-1,0,0,0,0];if(!t)return f;
   const os=[];KO.forEach((ws,i)=>{if(ws&&has(t,ws)&&os.length<3)os.push(i)});os.forEach((o,i)=>f[5+i]=o);return f}
 function cleanF(a){if(!Array.isArray(a)||a.length!==8||!a.every(n=>typeof n==="number"&&isFinite(n)))return null;
   const i=(x,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(x)));
-  return[i(a[0],-1,23),i(a[1],0,3),a[2]<-1.5?-9:Math.max(-1,Math.min(1,a[2])),a[3]<0?-1:Math.min(1,a[3]),a[4]?1:0,i(a[5],0,43),i(a[6],0,43),i(a[7],0,43)]}
+  return[i(a[0],-1,24),i(a[1],0,3),a[2]<-1.5?-9:Math.max(-1,Math.min(1,a[2])),a[3]<0?-1:Math.min(1,a[3]),a[4]?1:0,i(a[5],0,43),i(a[6],0,43),i(a[7],0,43)]}
 /* AIによる読み取り（意味は保存せず、素材だけを取り出す） */
 let SAMPLE=null;
 async function aiRead(t){if(!SAMPLE||!t)return null;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
   const prompt=`あなたは夢の映像装置の一部です。次の文章の意味や物語は保存しません。文章から「夢の映像の素材」だけを選び、JSONだけを返してください。
 形式: {"scene":整数,"objects":[整数を最大3個],"weather":整数,"time":数,"hue":数,"flood":真偽}
-scene: 0=黄色い壁の部屋が続く建物（病院・オフィス・地下）, 1=屋内プール, 2=終わりのない階段, 3=窓のある部屋・家, 4=草原と空・屋外, 5=夜の海と月, 6=夕方の教室・学校・試験, 7=夜の駅のホーム・電車, 8=吹き抜けのショッピングモール・デパート, 9=雲の上を飛ぶ, 10=落ちていく・高い所, 11=扉の続くホテルの廊下・知らない部屋・追いかけられる, 12=窓の外が海の中や宇宙になっている寝室・部屋が水浸し, 13=真っ暗な空の下の緑の丘と小道と小さな家, 14=どこまでも続くリビング（ソファとテレビ）, 15=ピンクの壁と芝生・空へ伸びる道, 16=霧の駐車場に立つドア, 17=夜の住宅街・人形が立つ道, 18=誰もいないスーパーマーケット, 19=床が雲の部屋と青空のバルコニー, 20=日差しの強い外廊下と青空, 21=庭のプールと滑り台・夏, 22=夕暮れの誰もいない公園と遊具, 23=チェック柄の床の学校のトイレ・洗面所
+scene: 0=黄色い壁の部屋が続く建物（病院・オフィス・地下）, 1=屋内プール, 2=終わりのない階段, 3=窓のある部屋・家, 4=草原と空・屋外, 5=夜の海と月, 6=夕方の教室・学校・試験, 7=夜の駅のホーム・電車, 8=吹き抜けのショッピングモール・デパート, 9=雲の上を飛ぶ, 10=落ちていく・高い所, 11=扉の続くホテルの廊下・知らない部屋・追いかけられる, 12=窓の外が海の中や宇宙になっている寝室・部屋が水浸し, 13=真っ暗な空の下の緑の丘と小道と小さな家, 14=どこまでも続くリビング（ソファとテレビ）, 15=ピンクの壁と芝生・空へ伸びる道, 16=霧の駐車場に立つドア, 17=夜の住宅街・人形が立つ道, 18=誰もいないスーパーマーケット, 19=床が雲の部屋と青空のバルコニー, 20=日差しの強い外廊下と青空, 21=庭のプールと滑り台・夏, 22=夕暮れの誰もいない公園と遊具, 23=チェック柄の床の学校のトイレ・洗面所, 24=曇り空の団地・マンションの外廊下
 objects: 1=人影 2=犬 3=猫 4=傘 5=椅子 6=木 7=扉 8=時計 9=風船 10=魚 11=テレビ 12=ベッド 13=花 14=街灯 15=輪 16=自販機 17=ぬいぐるみ 18=机 19=公衆電話 20=ブランコ 21=観覧車 22=大きな目 23=羽 24=シャボン玉 25=電車 26=ピアノ 27=もう一人の自分 28=大きな月 29=クラゲ 30=マネキン 31=キリン 32=首の長い人 33=笑う月 34=雲のかたまり 35=空を泳ぐフグ 36=大きな赤ちゃん人形 37=三角コーン 38=空に浮かぶ家 39=空に浮かぶ窓 40=鳥居 41=キノコ 42=ボール 43=虹
 weather: 0=なし 1=雨 2=雪 3=霧。 time: -1=深夜 〜 0=夕方 〜 1=真昼。 hue: 文章に強い色があれば色相（0=赤, .15=黄, .33=緑, .6=青, .75=紫, .9=ピンク）、なければ -1。 flood: 水や沈む感じがあれば true。
 文章に直接出てこなくても、雰囲気や感情から連想して選んでください。不安や嫌な記憶なら暗く、懐かしい記憶なら夕方や昼に。
@@ -458,7 +459,7 @@ async function aiLife(){if(!SAMPLE)return;const d=new Date(),wd="日月火水木
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
   try{const v=await SAMPLE.json(prompt,{modelTier:"quick",signal:ac.signal});clearTimeout(to);if(v&&Array.isArray(v.items))v.items.slice(0,10).forEach(addLife)}catch(e){clearTimeout(to)}}
 function situ(){const d=new Date(),h=d.getHours(),m=d.getMonth()+1,we=d.getDay()%6===0;let sc,L;
-  if(h<5){sc=[12,14,0,11,5];L=-.9}else if(h<9){sc=we?[3,4,13]:[7,6,20];L=.2}else if(h<16){sc=we?[21,15,19,4,8,18]:[6,18,8,20,15];L=.8;if(!we)sc.push(23)}else if(h<20){sc=[17,7,13,6,15,22];L=-.05}else{sc=[14,12,17,5,7];L=-.75}
+  if(h<5){sc=[12,14,0,11,5];L=-.9}else if(h<9){sc=we?[3,4,13]:[7,6,20];L=.2}else if(h<16){sc=we?[21,15,19,4,8,18,24]:[6,18,8,20,15];L=.8;if(!we)sc.push(23)}else if(h<20){sc=[17,7,13,6,15,22,24];L=-.05}else{sc=[14,12,17,5,7];L=-.75}
   if(m>=7&&m<=8&&h>=9&&h<18)sc=sc.concat([21,20,1]);
   return{sc,L,w:(m===12||m<=2)?2:(m===6?1:-1)}}
 /* ── 自分の写真（この端末の中だけ） ── */
@@ -1108,7 +1109,28 @@ vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al=vec3(.8),em=vec3(0.);
    if(cn<0.)al=vec3(.18,.55,.22);else if(rr<.32&&n2(tq*30.+u)>.55)al=mix(al,vec3(.3,.7,.35),.6);if(abs(tq.x+(n2(vec2(tq.y*20.,u))-.5)*.03)<.03&&tq.y<-.28&&tq.y>-.7)al=vec3(.45,.28,.15);}
   if(p.x>2.98&&p.z<10.){float zc=mod(p.z,1.6)-.8;vec2 m=vec2(zc,p.y-1.75);if(abs(m.x)<.3&&m.y>-.35&&(m.y<.15||length(vec2(m.x,m.y-.15))<.3)){al=vec3(.65,.7,.75);em=vec3(.12)+vec3(.5,.08,.06)*step(m.x,-.05)*.4;}}}
  float o=ao(p,n);return al*(AMB*o+KEYC*.35*max(n.y,0.))+em;}
-void camPath(out vec3 ro,out vec3 ta){ro=vec3(.3+sin(T*.07)*.4,1.5,-.5+sin(T*.04)*1.);ta=vec3(sin(T*.05)*.6,1.3,10.);}`}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(.3+sin(T*.07)*.4,1.5,-.5+sin(T*.04)*1.);ta=vec3(sin(T*.05)*.6,1.3,10.);}`},
+{steps:90,k:.85,tmax:90,water:0,defs:"#define OBC .2\n#define OBX .6\n#define OBZ 9.\n#define OBS .8\n#define GROUND(b) 0.\n#define AMB vec3(.9,.92,.95)\n#define KEYC vec3(1.,.95,.9)\n#define KEYD normalize(vec3(.6,.8,.3))\n#define ROLL sin(T*.8)*.02\n",map:`
+float blocks(vec3 p){vec3 q=p;q.x-=16.;q.z=mod(p.z,34.)-17.;float b=sdBox(q-vec3(0.,4.,0.),vec3(4.,16.,11.));vec3 s=p;s.x-=36.;s.z=mod(p.z+12.,40.)-20.;return min(b,sdBox(s-vec3(0.,6.,0.),vec3(5.,20.,13.)));}
+float doors(vec3 p){return sdBox(vec3(p.x+1.5,p.y-1.,mod(p.z,6.)-3.),vec3(.12,1.,.45));}
+float pil(vec3 p){return sdBox(vec3(p.x-1.45,p.y-1.3,mod(p.z,4.)-2.),vec3(.18,1.3,.22));}
+float umb(vec3 p){return sdCap(vec3(p.x+1.32,p.y,mod(p.z+1.,12.)-6.),vec3(0.,.12,0.),vec3(0.,.85,0.),.055);}
+float smap(vec3 p){float fl=sdBox(p-vec3(0.,-1.6,0.),vec3(1.65,1.6,1e3));float ce=sdBox2(vec2(p.x,p.y-2.7),vec2(1.7,.1));
+float wl=max(p.x+1.5,-doors(p));float par=sdBox2(vec2(p.x-1.45,p.y-.55),vec2(.12,.55));
+float tb=sdBox(vec3(p.x,p.y-2.58,mod(p.z,4.)-2.),vec3(.45,.025,.05));
+return min(min(min(fl,ce),min(wl,par)),min(min(pil(p),tb),min(umb(p),blocks(p))));}`,body:`
+vec3 bg(vec3 rd){return mix(vec3(.9,.91,.92),vec3(.72,.8,.88),clamp(rd.y*1.5,0.,1.));}
+vec3 fogit(vec3 c,float t,vec3 rd){if(t>TMAX-.05)return c;return mix(c,vec3(.86,.87,.9),1.-exp(-t*(.006+P.z*.012)));}
+vec3 light(vec3 p,vec3 n,vec3 rd,float t){vec3 al=vec3(.9,.77,.7),em=vec3(0.);
+ if(p.x>8.){al=vec3(.82,.8,.78);float fy=fract(p.y/2.8);if(fy<.32)al=vec3(.55,.55,.56);if(fract(p.z/3.)<.06||fract(p.x/3.)<.06)al*=.8;if(fy>.32&&fy<.4)al=vec3(.92);}
+ else if(umb(p)<.02)al=vec3(.85,.08,.1);
+ else if(p.y>2.55&&abs(mod(p.z,4.)-2.)<.06&&abs(p.x)<.46){al=vec3(1.);em=vec3(1.,1.,.97)*1.6;}
+ else if(p.y>2.59)al=vec3(.93,.82,.72);
+ else if(p.x<-1.51&&doors(p)<.02){al=vec3(.72,.68,.64);if(abs(mod(p.z,6.)-3.-.3)<.04&&abs(p.y-1.)<.05)al=vec3(.3);}
+ else if(pil(p)<.02||(p.x>1.32&&p.y<1.11)){vec2 g=fract(vec2(p.y,abs(n.x)>.5?p.z:p.x)*5.);al=vec3(.93,.8,.72)*(min(g.x,g.y)<.06?.82:1.);}
+ else if(p.y<.01)al=vec3(.8,.64,.57)*(.9+.12*n2(p.xz*5.));
+ float o=ao(p,n);return al*(vec3(.95,.97,1.)*(.72+.2*n.y)*o*.85+vec3(1.,.9,.82)*.18*max(-n.y,0.)+KEYC*.2*max(dot(n,KEYD),0.))+em;}
+void camPath(out vec3 ro,out vec3 ta){ro=vec3(.1+sin(T*.9)*.04,1.55+sin(T*1.8)*.03,T*(.6+P.w*.5));ta=ro+vec3(.35+sin(T*.15)*.7,-.05+sin(T*.7)*.03,2.);}`}
 ];
 const NS=SC.length;
 const buildFS=s=>HEAD+`#define STEPS ${s.steps}\n#define STEPK ${s.k}\n#define TMAX ${s.tmax.toFixed(1)}\n`+(s.water?"#define WATER\n":"")+s.defs+s.map+OBJ+COMMON+s.body+MAIN;
@@ -1170,7 +1192,9 @@ if(LK.x>.5&&LK.y>0.){float L2=dot(c,vec3(.3,.59,.11));vec3 g=c;float md=LK.x;
  else if(md<7.5){g=mix(vec3(.22,.28,.55),vec3(1.,.72,.8),smoothstep(.15,.9,L2));}
  else if(md<8.5){g=vec3(L2*1.25,L2*.32,L2*.28)*(1.-.75*pow(length(uv-.5)*1.5,2.));}
  else if(md<9.5){g=vec3(smoothstep(.12,.88,L2));g*=.85+.15*step(.5,fract(uv.y*120.));g+=.12*exp(-pow((fract(uv.y-T*.08)-.5)*14.,2.));}
- if(md>9.5){float v2=dot(uv-.5,uv-.5);g=((c-.5)*1.25+.5)*(1.35-v2*2.6)+vec3(-.02,0.,.05);}
+ if(md>9.5&&md<10.5){float v2=dot(uv-.5,uv-.5);g=((c-.5)*1.25+.5)*(1.35-v2*2.6)+vec3(-.02,0.,.05);}
+ if(md>10.5){vec2 rs=vec2(R.x/R.y,1.)*96.;vec2 wu=uv+vec2(sin(uv.y*12.+T*1.3),cos(uv.x*10.+T*1.1))*.004;vec2 pu=(floor(wu*rs)+.5)/rs;g=texture2D(F,pu).rgb;g=(g-.5)*1.25+.47;float L3=dot(g,vec3(.3,.59,.11));g=mix(vec3(L3),g,1.6);
+  vec2 pc=floor(wu*rs);float bd=fract(sin(dot(mod(pc,4.),vec2(12.9898,78.233)))*43758.5453)-.5;g=floor(clamp(g,0.,1.)*10.+bd*.5+.5)/10.;}
  c=mix(c,g,LK.y);}
 if(DC.x>.5&&DC.z>0.){float ar=R.x/R.y;vec2 q=vec2(uv.x*ar,uv.y);float md=DC.x,sd=DC.y;
  if(md<1.5){vec2 c0=vec2(ar*(.3+.4*fract(sd*7.)),-.25-.2*fract(sd*3.));float rr=length(q-c0),r0=.85+.25*fract(sd*5.),w=.09;float t=(rr-r0)/w;if(t>0.&&t<1.){vec3 rb=.5+.5*cos(6.2831*((1.-t)*.8+vec3(0.,.33,.67)));c=mix(c,c*.4+rb*.75,.8*smoothstep(0.,.2,t)*smoothstep(1.,.8,t)*DC.z);}}
@@ -1214,7 +1238,7 @@ function makeClip(a,b,now){const v=a.v,u=b.v,fa=a.f,fb=b.f,seed=Math.abs((v.redu
   const tm=fa[2]>-2?fa[2]:(fb[2]>-2?fb[2]:Math.max(-1,Math.min(1,(v[2]-v[3])*1.4)));
   const hue=fa[3]>=0?fa[3]:fb[3];
   return{scene,os,hue:v[5]*.6+u[5]*.4,L:tm,fog:Math.min(1,v[6]+((fa[1]===3||fb[1]===3)?.7:0)),speed:v[7],weather:fa[1]||fb[1]||0,tint:hue>=0?hue:0,tintS:hue>=0?1:0,
-    flood:(fa[4]||fb[4])?.6+u[4]*.6:(u[4]>.75?.4:0),sd:(v[0]*37+u[1]*11)%50,seed,t0:now,dur:(q=>q<.3?2600+Math.random()*2600:q<.8?7000+Math.random()*5000:14000+Math.random()*6000)(Math.random()),off:fr(v[1]*13.7)*60,ts:[.35,.6,1,1,1,1.4,1.9][Math.random()*7|0],cam:vary("cam",8,.3),side:Math.random()*6.28,look:vary("look",10,.35),lookA:.45+Math.random()*.45,mot:vary("mot",7,.35),motA:.5+Math.random()*.7,
+    flood:(fa[4]||fb[4])?.6+u[4]*.6:(u[4]>.75?.4:0),sd:(v[0]*37+u[1]*11)%50,seed,t0:now,dur:(q=>q<.3?2600+Math.random()*2600:q<.8?7000+Math.random()*5000:14000+Math.random()*6000)(Math.random()),off:fr(v[1]*13.7)*60,ts:[.35,.6,1,1,1,1.4,1.9][Math.random()*7|0],cam:vary("cam",8,.3),side:Math.random()*6.28,look:vary("look",11,.35),lookA:.45+Math.random()*.45,mot:vary("mot",7,.35),motA:.5+Math.random()*.7,
     giant:Math.random()<.16?1.2+Math.random():0,flip:Math.random()<.07,mirror:Math.random()<.08,fl:Math.random()<.18?1.2+Math.random()*2.5:0,dc:0,dcs:Math.random()*10}}
 const Y2=s=>`${1984+s%17}. ${1+s%12}.${String(1+(s>>3)%28).padStart(2,"0")}`,TM=s=>`${s%2?"PM":"AM"} ${1+(s>>2)%11}:${String((s>>5)%60).padStart(2,"0")}`;
 let cur=null,upcoming=null,clipN=0,mineQ=[],lastScene=-1,mixedSet=new Set(),seen=new Set();
@@ -1225,6 +1249,7 @@ function plan(now){let a=pick(),b=pick(),tries=0;
   c.a=a;c.b=b;
   if(rec.sc.includes(c.scene)&&Math.random()<.75){let s,t=0;do s=Math.random()<.6?12+Math.floor(Math.random()*(NS-12)):Math.floor(Math.random()*NS);while((rec.sc.includes(s)||(gl&&getProg(s)===null))&&t++<12);c.scene=s}
   if(Math.random()<.3){const s=situ(),sc=s.sc[Math.random()*s.sc.length|0];if(!(gl&&getProg(sc)===null)){c.scene=sc;c.L=s.L;if(s.w>0&&Math.random()<.5)c.weather=s.w}}
+  if(c.scene===24){c.L=Math.max(c.L,.45);c.weather=0;c.hue=.47+Math.random()*.06;c.tintS=0}
   c.clear=Math.random()<(c.scene>=12?.65:.4)?.7+Math.random()*.3:0;
   rec.sc.push(c.scene);if(rec.sc.length>4)rec.sc.shift();
   if(Math.random()<.3){const o=1+Math.floor(Math.random()*43);if(!c.os.includes(o))c.os=[...c.os,o].slice(-3)}
